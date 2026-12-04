@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "protocol_hash": "50efd4aeb415ba6f0c66dd0793a7c2033cdc32a42b86b58eebbca3e81eaf3417",
+  "scores": {
+    "u1": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.024389316454315732,
+      "ndcg_at_10_nonempty": 0.22172105867559758,
+      "covered_pairs": 12
+    },
+    "tfidf_knn": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.04496771682946821,
+      "ndcg_at_10_nonempty": 0.40879742572243827,
+      "covered_pairs": 12
+    },
+    "tfidf_d2": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.04496771682946821,
+      "ndcg_at_10_nonempty": 0.40879742572243827,
+      "covered_pairs": 13
+    }
+  },
+  "handoff_exact_users": 100
+}

@@ -4,7 +4,8 @@ import numpy as np
 NEIGHBOR_K = 20  # A-priori engineering choice, not tuned on June purchases.
 
 
-def recommend(vectors, neighbor_users, evaluation_users, history, catalog, popularity):
+def recommend(vectors, neighbor_users, evaluation_users, history, catalog, popularity,
+              *, candidate_limit=10, positive_only=False):
     vectors = np.asarray(vectors, dtype=np.float32)
     if vectors.ndim != 2 or len(vectors) != len(neighbor_users):
         raise ValueError('Wrong embedding shape')
@@ -35,7 +36,10 @@ def recommend(vectors, neighbor_users, evaluation_users, history, catalog, popul
         fallback = not bool(np.any(scores > 0))
         if fallback:
             scores = np.array([popularity[i] for i in catalog], dtype=np.float64)
-        ranked = np.argsort(-scores, kind='stable')[:10]
+        ranked = np.argsort(-scores, kind='stable')
+        if positive_only:
+            ranked = ranked[scores[ranked] > 0]
+        ranked = ranked[:candidate_limit]
         predictions[uid] = [catalog[i] for i in ranked]
         diagnostics[uid] = dict(fallback=fallback, invalid_query=not bool(valid[row]),
                                 neighbors=[neighbor_users[i] for i in neighbors],
