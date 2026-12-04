@@ -12,7 +12,10 @@ from pathlib import Path
 from time import perf_counter
 from types import SimpleNamespace
 
-from scripts.team_paths import hw2_root
+if __package__:
+    from .scripts.team_paths import hw2_root
+else:
+    from scripts.team_paths import hw2_root
 
 
 PROJECT = Path(__file__).resolve().parent
