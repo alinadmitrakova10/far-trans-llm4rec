@@ -1,0 +1,84 @@
+{
+  "protocol_version": 1,
+  "model_files_sha256": {
+    "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+    "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+    "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+    "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "generation": {
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "dtype": "float16",
+    "max_new_tokens": 256,
+    "thinking": false,
+    "do_sample": false,
+    "context_limit_including_output": 16384,
+    "torch_seed": 0
+  },
+  "pool_sha256": {
+    "val": "60b4c84b269c7c12047fab0ff8e72896182e9df58a142885e7d29f80633ae91d",
+    "dev": "28003ade4c2c9cb9889fdad65938420af4392c2790dedf2593103cb0e429342d"
+  },
+  "file_sha256": {
+    "code/data_adapter.py": "aa0ef1718a0075fe4a0012f249086f62a50214b584f14896341f1b2fe022bbc1",
+    "code/gpu_llm.py": "4f3aa90578b741f6e37de144670dcd6eec3787bf6673c26c890c9cad701887a1",
+    "code/gpu_runtime.py": "212d8e05003b3a96f5cfdfdc28043a0d1aa53ae9b477b8929c797600e4ac796d",
+    "code/input_contract.py": "4870cbc3b03fe75ab936e6d1b6107e187b0643a03ed8716284462646a933fd74",
+    "code/llm_ranker.py": "d03a78fe050c6e006f6042b5cb2bbd60d3a69315b6a8d93ef731a413b61e0f18",
+    "code/pools.py": "eacead96569fbe79022ab40915fde35537ecb665a2f53d2e7f06ee51be46efac",
+    "code/ranker.py": "ebb4b078e299d75ee78730f3ff4e6c729fe2ab89a4cc2c55c623d8eccff69a2a",
+    "code/runtime.py": "d3009967ca4aa218477f6529979df7218d6e840d63e6e10da66263c7ac9c661a",
+    "code/stage3_runtime.py": "9bb4b3d9b48df0dd27101de223dcc6791e9050807c444b9376a08e109ffdd4f4",
+    "code/stage3_teacher.py": "6a0c39fc41db8180d1d8eac7dca78e3c6b0b67042d0770b4faf636d0baf59bb9",
+    "code/starter.py": "c543ff1278cc232bdc815786f56086cb27d15a0b10c7a0335b011554c55eac2a",
+    "prompts/ablation.jsonl": "dd38576b65d0c77350e1225e01060b495dbc3fe0a9e7b281eac67493f04eeb9e",
+    "prompts/dev.jsonl": "300a96f4e3881d3eb1b6a69368069ab7a4aa2cda3d8460a72fcdb3c1fb409b0b",
+    "prompts/llmrank_dev.jsonl": "184cd2a86fa2bb93db34d960a8a55b982c627a88a23d49839fdda981936f91f1",
+    "prompts/llmrank_val.jsonl": "fe3638b693dbdf39fbf3320c126c64c5d7e9427d5630b4b4e30eca4d4b936169",
+    "prompts/val.jsonl": "0d68dc6dff508c0edb7349cc2e8a5b9f3b66a25ba0089cfc4ff39bb9beaeae20"
+  },
+  "stages": {
+    "val": {
+      "path": "prompts/val.jsonl",
+      "calls": 199,
+      "max_input_tokens": 2550,
+      "max_new_tokens": 256,
+      "context_limit_including_output": 16384
+    },
+    "dev": {
+      "path": "prompts/dev.jsonl",
+      "calls": 215,
+      "max_input_tokens": 2541,
+      "max_new_tokens": 256,
+      "context_limit_including_output": 16384
+    },
+    "ablation": {
+      "path": "prompts/ablation.jsonl",
+      "calls": 215,
+      "max_input_tokens": 2552,
+      "max_new_tokens": 256,
+      "context_limit_including_output": 16384
+    },
+    "llmrank_val": {
+      "path": "prompts/llmrank_val.jsonl",
+      "calls": 199,
+      "max_input_tokens": 11912,
+      "max_new_tokens": 512,
+      "context_limit_including_output": 16384
+    },
+    "llmrank_dev": {
+      "path": "prompts/llmrank_dev.jsonl",
+      "calls": 215,
+      "max_input_tokens": 12100,
+      "max_new_tokens": 512,
+      "context_limit_including_output": 16384
+    }
+  }
+}
