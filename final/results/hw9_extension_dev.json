@@ -1,0 +1,112 @@
+{
+  "methods": {
+    "u1_initial": {
+      "params": {
+        "pool": "HW9 U1",
+        "depth": 20
+      },
+      "users": 2000,
+      "nonempty_truth_users": 310,
+      "empty_truth_users": 1690,
+      "ndcg_at_10": 0.08205041853080118,
+      "ndcg_at_10_nonempty": 0.5293575389083948,
+      "fit_seconds": 0.0,
+      "recommend_seconds": 5.100434900028631,
+      "prediction_validation": {
+        "method": "u1_initial",
+        "status": "passed",
+        "users": 2000,
+        "rows": 20000
+      }
+    },
+    "tfidf_knn_d2_initial": {
+      "params": {
+        "neighbors": 20,
+        "profile_tokens": 512,
+        "depth": 20,
+        "fill": "HW9 D2"
+      },
+      "users": 2000,
+      "nonempty_truth_users": 310,
+      "empty_truth_users": 1690,
+      "ndcg_at_10": 0.06453109245140828,
+      "ndcg_at_10_nonempty": 0.4163296287187631,
+      "fit_seconds": 18.388618200086057,
+      "recommend_seconds": 5.461606099968776,
+      "prediction_validation": {
+        "method": "tfidf_knn_d2_initial",
+        "status": "passed",
+        "users": 2000,
+        "rows": 20000
+      }
+    }
+  },
+  "pools": {
+    "history_ppr": {
+      "recall_all": 0.7005012531328321,
+      "recall_repeat": 0.9027027027027027,
+      "recall_new": 0.23868312757201646,
+      "oracle_all": 0.13006096656885935,
+      "hits": {
+        "all": 559,
+        "repeat": 501,
+        "new": 58
+      },
+      "totals": {
+        "all": 798,
+        "repeat": 555,
+        "new": 243
+      }
+    },
+    "u1": {
+      "recall_all": 0.6516290726817042,
+      "recall_repeat": 0.9063063063063063,
+      "recall_new": 0.06995884773662552,
+      "oracle_all": 0.11609216363963924,
+      "hits": {
+        "all": 520,
+        "repeat": 503,
+        "new": 17
+      },
+      "totals": {
+        "all": 798,
+        "repeat": 555,
+        "new": 243
+      }
+    },
+    "tfidf_d2": {
+      "recall_all": 0.6240601503759399,
+      "recall_repeat": 0.7747747747747747,
+      "recall_new": 0.27983539094650206,
+      "oracle_all": 0.1221010989388732,
+      "hits": {
+        "all": 498,
+        "repeat": 430,
+        "new": 68
+      },
+      "totals": {
+        "all": 798,
+        "repeat": 555,
+        "new": 243
+      }
+    }
+  },
+  "pairwise": {
+    "repeat_ppr_cap": {
+      "delta": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    "u1_initial": {
+      "delta": 0.0037780715259146573,
+      "low": 0.0011684850849611936,
+      "high": 0.0068444437295169264
+    },
+    "tfidf_knn_d2_initial": {
+      "delta": 0.021297397605307546,
+      "low": 0.015947007957533767,
+      "high": 0.026748490818820973
+    }
+  },
+  "val_lock_sha256": "b560349353e3510ca2c8544503f8cc2562a23273f8a9d8d41769f6df6bd9f843"
+}

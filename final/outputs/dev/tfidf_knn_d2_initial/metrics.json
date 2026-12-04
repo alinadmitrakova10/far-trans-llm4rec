@@ -1,0 +1,21 @@
+{
+  "params": {
+    "neighbors": 20,
+    "profile_tokens": 512,
+    "depth": 20,
+    "fill": "HW9 D2"
+  },
+  "users": 2000,
+  "nonempty_truth_users": 310,
+  "empty_truth_users": 1690,
+  "ndcg_at_10": 0.06453109245140828,
+  "ndcg_at_10_nonempty": 0.4163296287187631,
+  "fit_seconds": 18.388618200086057,
+  "recommend_seconds": 5.461606099968776,
+  "prediction_validation": {
+    "method": "tfidf_knn_d2_initial",
+    "status": "passed",
+    "users": 2000,
+    "rows": 20000
+  }
+}
