@@ -50,3 +50,16 @@ python -B final/scripts/validate_predictions.py dev final/outputs/dev/repeat_pop
 - `als` обучается на Buy с confidence `1 + alpha × count`. `ppr` использует бинарные рёбра Buy, нормированные исходящие переходы и рестарт в исходного пользователя.
 - `repeat_pop` сортирует покупки по частоте с экспоненциальным затуханием от даты последней покупки. Два гибрида резервируют до трёх позиций под такие повторы и продолжают ранжирование выбранной на VAL базовой моделью.
 - Для недостающих позиций используется популярность стартера по числу исторических покупателей. Показанные ранее ISIN не добавляются повторно в тот же top-10. При равенстве score используется порядок ISIN.
+
+## Пулы ДЗ9 и командная версия v2
+
+[Сверка ДЗ9](results/HW9_REPRO.md) · [Решение v2](results/TEAM_DECISION_V2.md) · [Итог DEV](results/DEV_RESULTS.md)
+
+Дополнительно нужны scikit-learn и transformers. Воспроизведение выполнено с версиями 1.7.2 и 4.57.6. Подготовьте локальные файлы `tokenizer.json`, `tokenizer_config.json` и `config.json` [закреплённой ревизии Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/tree/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3) в `final/.local/qwen-tokenizer` или передайте каталог через `--tokenizer`. Для полной сверки всех позиций передайте полученный от Алины июньский `tfidf_top20.csv` через `--tfidf-export`. Без этого файла воспроизводятся метрики июньского среза.
+
+```powershell
+$env:PYTHONHASHSEED = '42'
+python -B final/scripts/hw9_repro.py
+python -B final/scripts/hw9_extend.py val
+python -B final/scripts/hw9_extend.py dev
+```
