@@ -4,21 +4,23 @@
 
 ## Воспроизведение
 
-Запускайте из корня `RecSys-LLMs` с Python 3.11 или новее. Прогон выполнен на Python 3.13.9 в Windows. Скрипт использует стандартную библиотеку.
+В командном checkout исходные файлы берутся из соседнего личного checkout RecSys-LLMs. Для другого расположения задайте FAR_TRANS_HW2_ROOT абсолютным путём к project_group_2module. SHA-256 исходных файлов сверяется с зафиксированным протоколом.
+
+Запускайте из корня командного репозитория с Python 3.11 или новее. Прогон выполнен на Python 3.13.9 в Windows. Скрипт использует стандартную библиотеку.
 
 По умолчанию нужен локальный `project_group_2module/data/hw2/inputs/starter_used_in_colab.py` и четыре исходных CSV в `project_group_2module/data/hw2/temporal/raw/`. Хеши и ревизия стартера указаны в [DEV_PROTOCOL.md](DEV_PROTOCOL.md). Для других путей передайте `--starter <файл>` и `--data-dir <папка>` в команды `repro`, `freeze` и `run`. Скрипт сверяет SHA-256 входов с HW2 перед каждым из этих шагов.
 
 Выполняйте команды по порядку. При ненулевом коде выхода остановитесь на соответствующем шаге. Команда `repro` сверяет оба средних nDCG@10 с HW2 и записывает итог в `REPRO_CHECK.md`.
 
 ```powershell
-python -B project_final/run_baselines.py repro
-python -B project_final/run_baselines.py freeze
-python -B project_final/run_baselines.py run
-python -B project_final/run_baselines.py report
+python -B final/run_baselines.py repro
+python -B final/run_baselines.py freeze
+python -B final/run_baselines.py run
+python -B final/run_baselines.py report
 ```
 
 В локальной среде вместо `python` можно использовать
-`& ./project_group_2module/.venv-hw2-ranker/Scripts/python.exe`.
+`& ../RecSys-LLMs/project_group_2module/.venv-hw2-ranker/Scripts/python.exe`.
 
 `freeze` строит `users_val.txt`, `users_dev.txt` и `DEV_PROTOCOL.json` из подтверждённого HW2-прогона и исходных CSV. `run` передаёт замороженные списки стартеру через `--users-file` и запускает каждое окно с `--candidate-count 50`. Для subprocess установлен `PYTHONHASHSEED=42`.
 
@@ -33,13 +35,13 @@ python -B project_final/run_baselines.py report
 ```powershell
 python -m pip install numpy==2.3.5 scipy==1.16.3 threadpoolctl implicit==0.7.3
 $env:PYTHONHASHSEED = '42'
-python -B project_final/scripts/run_classical.py val
-python -B project_final/scripts/run_classical.py dev
-python -B project_final/scripts/report_classical.py
-python -B project_final/scripts/validate_predictions.py dev project_final/outputs/dev/repeat_pop/predictions.csv --method repeat_pop
+python -B final/scripts/run_classical.py val
+python -B final/scripts/run_classical.py dev
+python -B final/scripts/report_classical.py
+python -B final/scripts/validate_predictions.py dev final/outputs/dev/repeat_pop/predictions.csv --method repeat_pop
 ```
 
-Для отчёта нужны сохранённые стартером `predictions.csv` в обоих окнах и `per_user.csv` на DEV. Если этих локальных файлов этапа 1 нет, перед сборкой отчёта выполните `python -B project_final/run_baselines.py run` с замороженными списками пользователей.
+Для отчёта нужны сохранённые стартером `predictions.csv` в обоих окнах и `per_user.csv` на DEV. Если этих локальных файлов этапа 1 нет, перед сборкой отчёта выполните `python -B final/run_baselines.py run` с замороженными списками пользователей.
 
 `val` сохраняет все оценки сетки и выбранные параметры в [classical_val_grid.json](results/classical_val_grid.json), а для каждого метода записывает CSV победившей конфигурации. `dev` загружает эти параметры и выполняет один fit и один прогон на метод по своему cutoff. Seed 42 используется для ALS и парного bootstrap.
 

@@ -12,9 +12,11 @@ from pathlib import Path
 from time import perf_counter
 from types import SimpleNamespace
 
+from scripts.team_paths import hw2_root
+
 
 PROJECT = Path(__file__).resolve().parent
-HW2 = PROJECT.parent / "project_group_2module"
+HW2 = hw2_root(PROJECT.parent)
 SOURCE = HW2 / "data/hw2/inputs/starter_used_in_colab.py"
 DATA = HW2 / "data/hw2/temporal/raw"
 METHODS = ("popularity", "cbf", "latest_buy", "latest_buy_or_sell")
@@ -136,10 +138,10 @@ def freeze(starter_path, data, sources):
             "commit": "08d4e7343f65dc1ffe11113d11b497c74d163d4c",
             "path": "project/far-trans/starter.py",
             "upstream_sha256": "c19b21adeb824737d09835fb5b8818e2d310fee83e5af909eaf8897ea1705b24",
-            "local_hw2_path": SOURCE.relative_to(PROJECT.parent).as_posix(),
+            "local_hw2_path": "project_group_2module/data/hw2/inputs/starter_used_in_colab.py",
             "sha256": sources["local_input_sha256"]["starter_used_in_colab.py"],
         },
-        "data_directory": DATA.relative_to(PROJECT.parent).as_posix(),
+        "data_directory": "project_group_2module/data/hw2/temporal/raw",
         "source_csv_sha256": sources["source_csv_sha256"],
         "hw2_protocol_hash": reported_hash,
         "hw2_users_excluded": len(teaching),
