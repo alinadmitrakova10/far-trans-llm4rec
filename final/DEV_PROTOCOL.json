@@ -1,0 +1,64 @@
+{
+  "starter": {
+    "repository": "dryjins/RecSys-LLMs",
+    "commit": "08d4e7343f65dc1ffe11113d11b497c74d163d4c",
+    "path": "project/far-trans/starter.py",
+    "upstream_sha256": "c19b21adeb824737d09835fb5b8818e2d310fee83e5af909eaf8897ea1705b24",
+    "local_hw2_path": "project_group_2module/data/hw2/inputs/starter_used_in_colab.py",
+    "sha256": "bf6b7c0b0b271e057e82547eff23738e65bc9cdbb626703d13d1801ff99aab80"
+  },
+  "data_directory": "project_group_2module/data/hw2/temporal/raw",
+  "source_csv_sha256": {
+    "transactions.csv": "358871fa1311a802799df86e56c3d633513566965b01412d058e0f8fbe6cd54b",
+    "asset_information.csv": "33f9897b14087068fba53a0bc9e24a0031b096bd3ad3e977e534153f29b7a590",
+    "customer_information.csv": "c4ad52ebca90e32bf3df5eb64f362b7a3437b77d978b22627cc46927fe7064af",
+    "close_prices.csv": "6ba1fe8390b31dfb3ab4e3e824910f9e8da4684cb6074cdb82eb6422a323656d"
+  },
+  "hw2_protocol_hash": "50efd4aeb415ba6f0c66dd0793a7c2033cdc32a42b86b58eebbca3e81eaf3417",
+  "hw2_users_excluded": 100,
+  "rules": {
+    "cohort": "warm",
+    "warm": "customer profile before cutoff and at least one historical eligible Buy",
+    "eligible_assets": "latest metadata before cutoff and a positive close price before cutoff",
+    "history": "strictly before cutoff",
+    "truth": "distinct eligible assets bought in [cutoff, end_exclusive)",
+    "duplicate_policy": "exclude exact full-row duplicates",
+    "negative_transaction_ids": "excluded",
+    "repeat_allowed": true,
+    "k": 10,
+    "candidate_count": 50,
+    "empty_truth_ndcg_at_10": 0,
+    "user_cap": 2000,
+    "user_order": "ascending (SHA-256 of UTF-8 string '42:' + user_id, user_id)",
+    "seed": 42
+  },
+  "windows": {
+    "val": {
+      "purpose": "hyperparameter selection only",
+      "cutoff": "2021-05-01",
+      "horizon_days": 60,
+      "end_exclusive": "2021-06-30",
+      "warm_users_after_hw2_exclusion": 10080,
+      "users": 2000,
+      "users_file": "users_val.txt",
+      "users_sha256": "27155cbdf6a849e62da92de9932c986592ad2756181472304724705dcc5fccbf",
+      "nonempty_truth_users": 426,
+      "eligible_assets": 764
+    },
+    "dev": {
+      "purpose": "final method comparison",
+      "cutoff": "2021-07-01",
+      "horizon_days": 60,
+      "end_exclusive": "2021-08-30",
+      "warm_users_after_hw2_exclusion": 10504,
+      "users": 2000,
+      "users_file": "users_dev.txt",
+      "users_sha256": "3db30203a1ba53725427c9948f9a67fad052babaa5e16883bf8b7a26f50c38b4",
+      "nonempty_truth_users": 310,
+      "eligible_assets": 774,
+      "last_label_date": "2021-08-27",
+      "last_label_date_upper_bound_exclusive": "2021-09-01",
+      "last_label_date_check_passed": true
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "params": {
+    "factors": 48,
+    "regularization": 0.3,
+    "alpha": 10,
+    "iterations": 18
+  },
+  "users": 2000,
+  "nonempty_truth_users": 426,
+  "empty_truth_users": 1574,
+  "ndcg_at_10": 0.10116709545822365,
+  "ndcg_at_10_nonempty": 0.4749628894752284,
+  "fit_seconds": 0.7538151999469846,
+  "recommend_seconds": 0.12877040007151663,
+  "popularity_additions": 0,
+  "prediction_validation": {
+    "method": "als",
+    "status": "passed",
+    "users": 2000,
+    "rows": 20000
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "val": {
+    "popularity": {
+      "method": "popularity",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "cbf": {
+      "method": "cbf",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "latest_buy": {
+      "method": "latest_buy",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "latest_buy_or_sell": {
+      "method": "latest_buy_or_sell",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "itemknn": {
+      "method": "itemknn",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "assoc_rules": {
+      "method": "assoc_rules",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "als": {
+      "method": "als",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "ppr": {
+      "method": "ppr",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "repeat_pop": {
+      "method": "repeat_pop",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "repeat_itemknn": {
+      "method": "repeat_itemknn",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "repeat_ppr": {
+      "method": "repeat_ppr",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    }
+  },
+  "dev": {
+    "popularity": {
+      "method": "popularity",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "cbf": {
+      "method": "cbf",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "latest_buy": {
+      "method": "latest_buy",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "latest_buy_or_sell": {
+      "method": "latest_buy_or_sell",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "itemknn": {
+      "method": "itemknn",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "assoc_rules": {
+      "method": "assoc_rules",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "als": {
+      "method": "als",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "ppr": {
+      "method": "ppr",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "repeat_pop": {
+      "method": "repeat_pop",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "repeat_itemknn": {
+      "method": "repeat_itemknn",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    },
+    "repeat_ppr": {
+      "method": "repeat_ppr",
+      "status": "passed",
+      "users": 2000,
+      "rows": 20000
+    }
+  }
+}

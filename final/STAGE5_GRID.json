@@ -1,0 +1,7 @@
+{
+  "caps": [3, 5, 7, 10],
+  "segment_min_val_nonempty": 30,
+  "method_ndcg_tolerance_exclusive": 0.001,
+  "bootstrap_repeats": 1000,
+  "seed": 42
+}

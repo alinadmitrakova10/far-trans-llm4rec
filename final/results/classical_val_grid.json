@@ -1,0 +1,439 @@
+{
+  "grid_sha256": "4294dce8c7de5b0ae63f73cced04b0bb64cbdd1d1f32bfd193b881ed6afe12dc",
+  "seed": 42,
+  "selection_metric": "ndcg_at_10",
+  "trials": {
+    "itemknn": [
+      {
+        "params": {
+          "events": "buy",
+          "k": 20
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.04693545121094611,
+        "ndcg_at_10_nonempty": 0.2203542310373057,
+        "fit_seconds": 0.01695379987359047,
+        "recommend_seconds": 0.0694806999526918,
+        "popularity_additions": 30
+      },
+      {
+        "params": {
+          "events": "buy",
+          "k": 60
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.04462673674870706,
+        "ndcg_at_10_nonempty": 0.20951519600331953,
+        "fit_seconds": 0.01790990005247295,
+        "recommend_seconds": 0.08336469996720552,
+        "popularity_additions": 30
+      },
+      {
+        "params": {
+          "events": "buy_sell",
+          "k": 20
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.04553177729161429,
+        "ndcg_at_10_nonempty": 0.2137642126366868,
+        "fit_seconds": 0.02181799989193678,
+        "recommend_seconds": 0.06832799990661442,
+        "popularity_additions": 20
+      },
+      {
+        "params": {
+          "events": "buy_sell",
+          "k": 60
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.04368128350319608,
+        "ndcg_at_10_nonempty": 0.2050764483718126,
+        "fit_seconds": 0.014802600024268031,
+        "recommend_seconds": 0.08812939980998635,
+        "popularity_additions": 20
+      }
+    ],
+    "assoc_rules": [
+      {
+        "params": {
+          "min_support": 3,
+          "lift_weight": 0.0
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.07053652307070463,
+        "ndcg_at_10_nonempty": 0.33115738530847244,
+        "fit_seconds": 0.012227300088852644,
+        "recommend_seconds": 0.10894359997473657,
+        "popularity_additions": 86
+      },
+      {
+        "params": {
+          "min_support": 3,
+          "lift_weight": 0.25
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.06469592828410542,
+        "ndcg_at_10_nonempty": 0.3037367525075372,
+        "fit_seconds": 0.015097900060936809,
+        "recommend_seconds": 0.1189232999458909,
+        "popularity_additions": 86
+      },
+      {
+        "params": {
+          "min_support": 10,
+          "lift_weight": 0.0
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.07023192509876103,
+        "ndcg_at_10_nonempty": 0.32972734788150715,
+        "fit_seconds": 0.01707089995034039,
+        "recommend_seconds": 0.09959649993106723,
+        "popularity_additions": 316
+      },
+      {
+        "params": {
+          "min_support": 10,
+          "lift_weight": 0.25
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.06918237256542868,
+        "ndcg_at_10_nonempty": 0.3247998711991957,
+        "fit_seconds": 0.012417200021445751,
+        "recommend_seconds": 0.08530639996752143,
+        "popularity_additions": 316
+      }
+    ],
+    "als": [
+      {
+        "params": {
+          "factors": 24,
+          "regularization": 0.1,
+          "alpha": 10,
+          "iterations": 12
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.09979618950067551,
+        "ndcg_at_10_nonempty": 0.46852671127077705,
+        "fit_seconds": 0.5227067999076098,
+        "recommend_seconds": 0.19515480007976294,
+        "popularity_additions": 0
+      },
+      {
+        "params": {
+          "factors": 24,
+          "regularization": 0.3,
+          "alpha": 30,
+          "iterations": 18
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.0959706353109144,
+        "ndcg_at_10_nonempty": 0.45056636296203945,
+        "fit_seconds": 0.5667797999922186,
+        "recommend_seconds": 0.1257374999113381,
+        "popularity_additions": 0
+      },
+      {
+        "params": {
+          "factors": 48,
+          "regularization": 0.1,
+          "alpha": 30,
+          "iterations": 12
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.1006931046992964,
+        "ndcg_at_10_nonempty": 0.4727375807478704,
+        "fit_seconds": 0.4323537000454962,
+        "recommend_seconds": 0.15569499996490777,
+        "popularity_additions": 0
+      },
+      {
+        "params": {
+          "factors": 48,
+          "regularization": 0.3,
+          "alpha": 10,
+          "iterations": 18
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.10116709545822365,
+        "ndcg_at_10_nonempty": 0.4749628894752284,
+        "fit_seconds": 0.7538151999469846,
+        "recommend_seconds": 0.12877040007151663,
+        "popularity_additions": 0
+      }
+    ],
+    "ppr": [
+      {
+        "params": {
+          "restart": 0.15,
+          "iterations": 6
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.10347849492499844,
+        "ndcg_at_10_nonempty": 0.4858145301643119,
+        "fit_seconds": 0.010019199922680855,
+        "recommend_seconds": 0.24462260003201663,
+        "popularity_additions": 27
+      },
+      {
+        "params": {
+          "restart": 0.15,
+          "iterations": 12
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.10299771415266443,
+        "ndcg_at_10_nonempty": 0.4835573434397391,
+        "fit_seconds": 0.0055022998712956905,
+        "recommend_seconds": 0.34885740000754595,
+        "popularity_additions": 27
+      },
+      {
+        "params": {
+          "restart": 0.4,
+          "iterations": 6
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.10373442210341619,
+        "ndcg_at_10_nonempty": 0.4870160662132215,
+        "fit_seconds": 0.005896400194615126,
+        "recommend_seconds": 0.2297215999569744,
+        "popularity_additions": 27
+      },
+      {
+        "params": {
+          "restart": 0.4,
+          "iterations": 12
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.10324183865990369,
+        "ndcg_at_10_nonempty": 0.4847034678868718,
+        "fit_seconds": 0.006569999968633056,
+        "recommend_seconds": 0.37390429992228746,
+        "popularity_additions": 27
+      }
+    ],
+    "repeat_pop": [
+      {
+        "params": {
+          "half_life_days": 15
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.1154258348005129,
+        "ndcg_at_10_nonempty": 0.5419053277019386,
+        "fit_seconds": 0.010301200207322836,
+        "recommend_seconds": 0.01564229978248477,
+        "popularity_additions": 13848
+      },
+      {
+        "params": {
+          "half_life_days": 45
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.11627993455328026,
+        "ndcg_at_10_nonempty": 0.5459151856961514,
+        "fit_seconds": 0.010873300023376942,
+        "recommend_seconds": 0.019362000050023198,
+        "popularity_additions": 13848
+      },
+      {
+        "params": {
+          "half_life_days": 120
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.11528417599858916,
+        "ndcg_at_10_nonempty": 0.5412402629041745,
+        "fit_seconds": 0.009610299952328205,
+        "recommend_seconds": 0.016265099868178368,
+        "popularity_additions": 13848
+      }
+    ],
+    "repeat_itemknn": [
+      {
+        "params": {
+          "half_life_days": 15,
+          "repeat_slots": 3,
+          "base": {
+            "events": "buy",
+            "k": 20
+          }
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.10710455580596513,
+        "ndcg_at_10_nonempty": 0.5028382901688504,
+        "fit_seconds": 0.02337219985201955,
+        "recommend_seconds": 0.07903979998081923,
+        "popularity_additions": 27
+      },
+      {
+        "params": {
+          "half_life_days": 45,
+          "repeat_slots": 3,
+          "base": {
+            "events": "buy",
+            "k": 20
+          }
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.10862339084616547,
+        "ndcg_at_10_nonempty": 0.5099689711087582,
+        "fit_seconds": 0.027710200054571033,
+        "recommend_seconds": 0.08136450010351837,
+        "popularity_additions": 27
+      },
+      {
+        "params": {
+          "half_life_days": 120,
+          "repeat_slots": 3,
+          "base": {
+            "events": "buy",
+            "k": 20
+          }
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.1065488029966687,
+        "ndcg_at_10_nonempty": 0.5002291220500877,
+        "fit_seconds": 0.02650150004774332,
+        "recommend_seconds": 0.07339549995958805,
+        "popularity_additions": 27
+      }
+    ],
+    "repeat_ppr": [
+      {
+        "params": {
+          "half_life_days": 15,
+          "repeat_slots": 3,
+          "base": {
+            "restart": 0.4,
+            "iterations": 6
+          }
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.11483935158519074,
+        "ndcg_at_10_nonempty": 0.5391518853764824,
+        "fit_seconds": 0.015646700048819184,
+        "recommend_seconds": 0.25380219984799623,
+        "popularity_additions": 27
+      },
+      {
+        "params": {
+          "half_life_days": 45,
+          "repeat_slots": 3,
+          "base": {
+            "restart": 0.4,
+            "iterations": 6
+          }
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.1155035971506197,
+        "ndcg_at_10_nonempty": 0.542270409157839,
+        "fit_seconds": 0.01848149998113513,
+        "recommend_seconds": 0.2996501000598073,
+        "popularity_additions": 27
+      },
+      {
+        "params": {
+          "half_life_days": 120,
+          "repeat_slots": 3,
+          "base": {
+            "restart": 0.4,
+            "iterations": 6
+          }
+        },
+        "users": 2000,
+        "nonempty_truth_users": 426,
+        "empty_truth_users": 1574,
+        "ndcg_at_10": 0.11445431778570289,
+        "ndcg_at_10_nonempty": 0.5373442149563517,
+        "fit_seconds": 0.030291899805888534,
+        "recommend_seconds": 0.395518499892205,
+        "popularity_additions": 27
+      }
+    ]
+  },
+  "selected": {
+    "itemknn": {
+      "events": "buy",
+      "k": 20
+    },
+    "assoc_rules": {
+      "min_support": 3,
+      "lift_weight": 0.0
+    },
+    "als": {
+      "factors": 48,
+      "regularization": 0.3,
+      "alpha": 10,
+      "iterations": 18
+    },
+    "ppr": {
+      "restart": 0.4,
+      "iterations": 6
+    },
+    "repeat_pop": {
+      "half_life_days": 45
+    },
+    "repeat_itemknn": {
+      "half_life_days": 45,
+      "repeat_slots": 3,
+      "base": {
+        "events": "buy",
+        "k": 20
+      }
+    },
+    "repeat_ppr": {
+      "half_life_days": 45,
+      "repeat_slots": 3,
+      "base": {
+        "restart": 0.4,
+        "iterations": 6
+      }
+    }
+  }
+}

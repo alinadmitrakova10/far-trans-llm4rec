@@ -1,0 +1,24 @@
+{
+  "params": {
+    "half_life_days": 45,
+    "repeat_slots": 3,
+    "base": {
+      "events": "buy",
+      "k": 20
+    }
+  },
+  "users": 2000,
+  "nonempty_truth_users": 426,
+  "empty_truth_users": 1574,
+  "ndcg_at_10": 0.10862339084616547,
+  "ndcg_at_10_nonempty": 0.5099689711087582,
+  "fit_seconds": 0.027710200054571033,
+  "recommend_seconds": 0.08136450010351837,
+  "popularity_additions": 27,
+  "prediction_validation": {
+    "method": "repeat_itemknn",
+    "status": "passed",
+    "users": 2000,
+    "rows": 20000
+  }
+}

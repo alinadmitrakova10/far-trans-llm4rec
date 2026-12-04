@@ -1,0 +1,20 @@
+{
+  "params": {
+    "min_support": 3,
+    "lift_weight": 0.0
+  },
+  "users": 2000,
+  "nonempty_truth_users": 310,
+  "empty_truth_users": 1690,
+  "ndcg_at_10": 0.04496656587662164,
+  "ndcg_at_10_nonempty": 0.29010687662336543,
+  "fit_seconds": 0.011175299994647503,
+  "recommend_seconds": 0.10579159995540977,
+  "popularity_additions": 82,
+  "prediction_validation": {
+    "method": "assoc_rules",
+    "status": "passed",
+    "users": 2000,
+    "rows": 20000
+  }
+}

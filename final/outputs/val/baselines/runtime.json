@@ -1,0 +1,8 @@
+{
+  "seconds": 15.066834900062531,
+  "scope": "one wall-clock starter invocation covering data loading, all four baselines, evaluation and output",
+  "protocol_hash": "5207668ae6d28f1a464a000ba67bd96754539e325a0958347af2e11c6827bf96",
+  "python": "3.13.9",
+  "platform": "Windows",
+  "python_hash_seed": 42
+}

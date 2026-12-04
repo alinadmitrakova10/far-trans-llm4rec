@@ -1,0 +1,24 @@
+{
+  "params": {
+    "cap": 10,
+    "half_life_days": 45,
+    "base": {
+      "restart": 0.4,
+      "iterations": 6
+    }
+  },
+  "users": 2000,
+  "nonempty_truth_users": 426,
+  "empty_truth_users": 1574,
+  "ndcg_at_10": 0.1179845128379391,
+  "ndcg_at_10_nonempty": 0.5539179006476015,
+  "fit_seconds": 0.012931699864566326,
+  "recommend_seconds": 0.14712899993173778,
+  "popularity_additions": 27,
+  "prediction_validation": {
+    "method": "repeat_ppr_cap",
+    "status": "passed",
+    "users": 2000,
+    "rows": 20000
+  }
+}

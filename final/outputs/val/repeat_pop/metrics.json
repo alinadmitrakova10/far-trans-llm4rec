@@ -1,0 +1,19 @@
+{
+  "params": {
+    "half_life_days": 45
+  },
+  "users": 2000,
+  "nonempty_truth_users": 426,
+  "empty_truth_users": 1574,
+  "ndcg_at_10": 0.11627993455328026,
+  "ndcg_at_10_nonempty": 0.5459151856961514,
+  "fit_seconds": 0.010873300023376942,
+  "recommend_seconds": 0.019362000050023198,
+  "popularity_additions": 13848,
+  "prediction_validation": {
+    "method": "repeat_pop",
+    "status": "passed",
+    "users": 2000,
+    "rows": 20000
+  }
+}

@@ -1,0 +1,8 @@
+/outputs/repro/
+/outputs/*/baselines/contexts.jsonl
+/outputs/*/baselines/per_user.csv
+/outputs/*/baselines/predictions.csv
+/__pycache__/
+/scripts/__pycache__/
+/.deps/
+/outputs/diagnostics/

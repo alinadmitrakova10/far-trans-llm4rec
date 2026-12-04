@@ -1,0 +1,47 @@
+{
+  "seed": 42,
+  "selection_metric": "ndcg_at_10",
+  "tie_break": "first grid entry",
+  "repeat_slots_in_hybrids": 3,
+  "methods": {
+    "itemknn": [
+      {"events": "buy", "k": 20},
+      {"events": "buy", "k": 60},
+      {"events": "buy_sell", "k": 20},
+      {"events": "buy_sell", "k": 60}
+    ],
+    "assoc_rules": [
+      {"min_support": 3, "lift_weight": 0.0},
+      {"min_support": 3, "lift_weight": 0.25},
+      {"min_support": 10, "lift_weight": 0.0},
+      {"min_support": 10, "lift_weight": 0.25}
+    ],
+    "als": [
+      {"factors": 24, "regularization": 0.1, "alpha": 10, "iterations": 12},
+      {"factors": 24, "regularization": 0.3, "alpha": 30, "iterations": 18},
+      {"factors": 48, "regularization": 0.1, "alpha": 30, "iterations": 12},
+      {"factors": 48, "regularization": 0.3, "alpha": 10, "iterations": 18}
+    ],
+    "ppr": [
+      {"restart": 0.15, "iterations": 6},
+      {"restart": 0.15, "iterations": 12},
+      {"restart": 0.40, "iterations": 6},
+      {"restart": 0.40, "iterations": 12}
+    ],
+    "repeat_pop": [
+      {"half_life_days": 15},
+      {"half_life_days": 45},
+      {"half_life_days": 120}
+    ],
+    "repeat_itemknn": [
+      {"half_life_days": 15},
+      {"half_life_days": 45},
+      {"half_life_days": 120}
+    ],
+    "repeat_ppr": [
+      {"half_life_days": 15},
+      {"half_life_days": 45},
+      {"half_life_days": 120}
+    ]
+  }
+}
