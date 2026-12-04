@@ -1,0 +1,19 @@
+{
+  "val": {
+    "users": 199,
+    "pool_sha256": "60b4c84b269c7c12047fab0ff8e72896182e9df58a142885e7d29f80633ae91d",
+    "matched_sha256": "7265320d77a2f200a3ba10c3cb54de133e28c45860b4e5d65705b36e3435ac47",
+    "matched_users": 199,
+    "nonempty": 120,
+    "oracle_all": 0.47732177338574616,
+    "oracle_nonempty": 0.7915586075313624
+  },
+  "dev": {
+    "users": 215,
+    "pool_sha256": "28003ade4c2c9cb9889fdad65938420af4392c2790dedf2593103cb0e429342d",
+    "matched_sha256": "ad915aa8952a2dd98b055f8048dc5e239d03858d05f73b86e88ae9b1fc3589c8",
+    "matched_users": 215,
+    "nonempty": 125,
+    "count_source": "published 10+ aggregate only"
+  }
+}
