@@ -1,0 +1,126 @@
+{
+  "sources": "HW9 build_features and train_grid",
+  "training_slices": {
+    "2021-01-01": {
+      "end_exclusive": "2021-03-02",
+      "users": 765,
+      "nonempty": 525,
+      "groups_with_candidate_hit": 490
+    },
+    "2021-03-01": {
+      "end_exclusive": "2021-04-30",
+      "users": 834,
+      "nonempty": 619,
+      "groups_with_candidate_hit": 567
+    }
+  },
+  "features": {
+    "fit_and_save_seconds": 4.271492699859664,
+    "transform_and_save_seconds": {
+      "train": 13.915866400115192,
+      "validation": 1.789373000152409
+    },
+    "total_seconds": 19.976732100127265,
+    "shapes": {
+      "train": [
+        31980,
+        4866
+      ],
+      "validation": [
+        3980,
+        4866
+      ]
+    },
+    "train_fitted_state_sha256": "4e9c952292a984fd58523abfda0e24f3b7ce9ea8fa39075c3f8086e7cfd869f1"
+  },
+  "training": {
+    "matched_control": {
+      "users": 199,
+      "nonempty_truth_users": 120,
+      "empty_truth_users": 79,
+      "ndcg_at_10": 0.2760177896784174,
+      "ndcg_at_10_nonempty": 0.45772950121670886,
+      "failed_cases": 0
+    },
+    "grid": [
+      {
+        "id": "leaves7_trees100",
+        "num_leaves": 7,
+        "num_boost_round": 100,
+        "actual_trees": 100,
+        "seed": 0,
+        "metrics": {
+          "users": 199,
+          "nonempty_truth_users": 120,
+          "empty_truth_users": 79,
+          "ndcg_at_10": 0.29307669385345025,
+          "ndcg_at_10_nonempty": 0.48601885064030503,
+          "failed_cases": 0
+        },
+        "fit_seconds": 3.212210200028494,
+        "validation_predict_seconds": 0.009760100161656737
+      },
+      {
+        "id": "leaves7_trees200",
+        "num_leaves": 7,
+        "num_boost_round": 200,
+        "actual_trees": 200,
+        "seed": 0,
+        "metrics": {
+          "users": 199,
+          "nonempty_truth_users": 120,
+          "empty_truth_users": 79,
+          "ndcg_at_10": 0.2959940072102581,
+          "ndcg_at_10_nonempty": 0.490856728623678,
+          "failed_cases": 0
+        },
+        "fit_seconds": 3.9718474000692368,
+        "validation_predict_seconds": 0.016943599795922637
+      },
+      {
+        "id": "leaves15_trees100",
+        "num_leaves": 15,
+        "num_boost_round": 100,
+        "actual_trees": 100,
+        "seed": 0,
+        "metrics": {
+          "users": 199,
+          "nonempty_truth_users": 120,
+          "empty_truth_users": 79,
+          "ndcg_at_10": 0.29181406016223777,
+          "ndcg_at_10_nonempty": 0.4839249831023776,
+          "failed_cases": 0
+        },
+        "fit_seconds": 3.9450934999622405,
+        "validation_predict_seconds": 0.013586499961093068
+      },
+      {
+        "id": "leaves15_trees200",
+        "num_leaves": 15,
+        "num_boost_round": 200,
+        "actual_trees": 200,
+        "seed": 0,
+        "metrics": {
+          "users": 199,
+          "nonempty_truth_users": 120,
+          "empty_truth_users": 79,
+          "ndcg_at_10": 0.2947927695052536,
+          "ndcg_at_10_nonempty": 0.48886467609621226,
+          "failed_cases": 0
+        },
+        "fit_seconds": 6.242354599991813,
+        "validation_predict_seconds": 0.02191290003247559
+      }
+    ],
+    "selected_configuration": "leaves7_trees200",
+    "fit_seconds_total": 17.371505700051785,
+    "grid_wall_seconds": 17.460996099980548,
+    "threads": 4
+  },
+  "lightgbm": "4.7.0",
+  "val_pool_sha256": "60b4c84b269c7c12047fab0ff8e72896182e9df58a142885e7d29f80633ae91d",
+  "files_sha256": {
+    "model.txt": "98d8d09b24e8d695514c8aaecd270253b28fc5827efd8c0994105b87075d3966",
+    "train_encoder.joblib": "87027f5c1ed031ebde1ae9b5654ebe6c2d2cffc9838fa9d46d2786e23e283522"
+  }
+}

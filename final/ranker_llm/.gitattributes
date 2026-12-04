@@ -1,0 +1,4 @@
+/pools/*.csv -text
+/lambdamart/model.txt -text
+/notebooks/*.ipynb -text
+/bundle/*.zip -text
