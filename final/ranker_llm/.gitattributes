@@ -1,4 +1,4 @@
-/pools/*.csv -text
+/pools/*.csv -text whitespace=cr-at-eol
 /lambdamart/model.txt -text
 /notebooks/*.ipynb -text
 /bundle/*.zip -text
