@@ -1,0 +1,100 @@
+{
+  "methods": {
+    "u1_initial": {
+      "params": {
+        "pool": "HW9 U1",
+        "depth": 20
+      },
+      "users": 2000,
+      "nonempty_truth_users": 426,
+      "empty_truth_users": 1574,
+      "ndcg_at_10": 0.11036304148225339,
+      "ndcg_at_10_nonempty": 0.518136344987105,
+      "fit_seconds": 0.0,
+      "recommend_seconds": 4.681327500147745,
+      "prediction_validation": {
+        "method": "u1_initial",
+        "status": "passed",
+        "users": 2000,
+        "rows": 20000
+      }
+    },
+    "tfidf_knn_d2_initial": {
+      "params": {
+        "neighbors": 20,
+        "profile_tokens": 512,
+        "depth": 20,
+        "fill": "HW9 D2"
+      },
+      "users": 2000,
+      "nonempty_truth_users": 426,
+      "empty_truth_users": 1574,
+      "ndcg_at_10": 0.08874711931348436,
+      "ndcg_at_10_nonempty": 0.416653142316828,
+      "fit_seconds": 14.82979859993793,
+      "recommend_seconds": 5.275926300091669,
+      "prediction_validation": {
+        "method": "tfidf_knn_d2_initial",
+        "status": "passed",
+        "users": 2000,
+        "rows": 20000
+      }
+    }
+  },
+  "pools": {
+    "history_ppr": {
+      "recall_all": 0.7470101195952162,
+      "recall_repeat": 0.9457478005865103,
+      "recall_new": 0.4123456790123457,
+      "oracle_all": 0.18446671228314115,
+      "hits": {
+        "all": 812,
+        "repeat": 645,
+        "new": 167
+      },
+      "totals": {
+        "all": 1087,
+        "repeat": 682,
+        "new": 405
+      }
+    },
+    "u1": {
+      "recall_all": 0.6467341306347746,
+      "recall_repeat": 0.9442815249266863,
+      "recall_new": 0.145679012345679,
+      "oracle_all": 0.1575761233833772,
+      "hits": {
+        "all": 703,
+        "repeat": 644,
+        "new": 59
+      },
+      "totals": {
+        "all": 1087,
+        "repeat": 682,
+        "new": 405
+      }
+    },
+    "tfidf_d2": {
+      "recall_all": 0.6660533578656854,
+      "recall_repeat": 0.8020527859237536,
+      "recall_new": 0.43703703703703706,
+      "oracle_all": 0.17419474743222374,
+      "hits": {
+        "all": 724,
+        "repeat": 547,
+        "new": 177
+      },
+      "totals": {
+        "all": 1087,
+        "repeat": 682,
+        "new": 405
+      }
+    }
+  },
+  "decision_v1": "repeat_ppr_cap",
+  "decision_v2": "repeat_ppr_cap",
+  "shortlist": [
+    "repeat_ppr_cap"
+  ],
+  "prior_lock_sha256": "a92624a662948dfe82a590061c963e281f03e1645b1666daa96a10b0c300fef5"
+}
