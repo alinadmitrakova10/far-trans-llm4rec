@@ -1,0 +1,50 @@
+{
+  "os": "Windows-10-10.0.19045-SP0",
+  "architecture": "AMD64",
+  "versions": {
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "threadpoolctl": "3.5.0",
+    "implicit": null
+  },
+  "blas": {
+    "numpy_build": {
+      "name": "mkl-sdl",
+      "version": "2025",
+      "openblas configuration": "unknown"
+    },
+    "scipy_build": {
+      "name": "mkl-sdl",
+      "version": "2025",
+      "openblas configuration": "unknown"
+    },
+    "runtime": [
+      {
+        "internal_api": "mkl",
+        "version": "2025.0-Product",
+        "threading_layer": "intel",
+        "architecture": null
+      }
+    ]
+  },
+  "threadpool_info": [
+    {
+      "user_api": "blas",
+      "internal_api": "mkl",
+      "num_threads": 4,
+      "prefix": "mkl_rt",
+      "filepath": "mkl_rt.2.dll",
+      "version": "2025.0-Product",
+      "threading_layer": "intel"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 8,
+      "prefix": "libiomp",
+      "filepath": "libiomp5md.dll",
+      "version": null
+    }
+  ]
+}

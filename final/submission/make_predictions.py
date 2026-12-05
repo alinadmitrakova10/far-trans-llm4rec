@@ -5,7 +5,6 @@ import csv
 from datetime import date
 import json
 from pathlib import Path
-import platform
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -13,8 +12,9 @@ from time import perf_counter
 from types import SimpleNamespace
 
 import numpy as np
-import scipy
 import threadpoolctl
+
+from repro_environment import capture_environment
 
 from submission_protocol import (
     FILENAMES, FINAL, HERE, STARTER, check_sources, load_lock, load_starter, pre_cutoff_data,
@@ -25,6 +25,9 @@ sys.path.insert(0, str(FINAL / "scripts"))
 from classical_data import matrix
 from stage5_caps import fit_rankings, recommend_rankings
 from validate_predictions import HEADER, validate
+
+
+REFERENCE_ENVIRONMENT = HERE / "reference_environment.json"
 
 
 def prepare_features(starter, users, assets, profiles, history, events, cutoff):
@@ -70,7 +73,8 @@ def reserve_output(out, meta, force, inputs):
 def generate(args):
     start = perf_counter()
     meta = args.out.with_name("run_meta.json")
-    inputs = [args.protocol, args.users, STARTER, HERE / "frozen_config.json", HERE / "frozen_config.sha256",
+    inputs = [args.protocol, args.users, STARTER, REFERENCE_ENVIRONMENT,
+              HERE / "frozen_config.json", HERE / "frozen_config.sha256",
               *(args.data_dir / name for name in FILENAMES)]
     with reserve_output(args.out, meta, args.force, inputs):
         with TemporaryDirectory(prefix=".submission-", dir=args.out.parent) as temp:
@@ -112,6 +116,13 @@ def run(args, temp, meta, start):
         cold_ranking = popularity[:10]
         timings["recommend_s"] = perf_counter() - clock
 
+    environment = capture_environment()
+    reference = json.loads(REFERENCE_ENVIRONMENT.read_bytes())
+    blas_matches = environment["blas"] == reference["blas"]
+    if not blas_matches:
+        print("Warning: BLAS differs from the submission dry-run environment; "
+              "verify row-level parity before submitting.", file=sys.stderr)
+
     clock = perf_counter()
     staged = temp / "predictions.csv"
     with staged.open("w", encoding="utf-8", newline="") as stream:
@@ -130,8 +141,8 @@ def run(args, temp, meta, start):
         "cold_start_users": cold_users, "users_with_popularity_fill": cold_users + sum(n > 0 for n in additions),
         "popularity_slots": 10 * cold_users + sum(additions), "excluded_pre_cutoff_rows": excluded,
         "parameters": params, "selection_commit": config["selection_commit"], "git_commit": commit,
-        "versions": {"python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__,
-                     "threadpoolctl": threadpoolctl.__version__},
+        "versions": environment["versions"], "environment": environment,
+        "blas_matches_reference": blas_matches, "reference_environment_sha256": sha256(REFERENCE_ENVIRONMENT),
         "inputs": source_meta, "predictions_sha256": output_hash, "validation": validation,
         "timings_seconds": timings,
     }
