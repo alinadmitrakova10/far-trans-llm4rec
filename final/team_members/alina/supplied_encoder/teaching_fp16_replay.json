@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "used_real_model": false,
+  "users": 100,
+  "fallbacks": 0,
+  "normalized_sha256": {
+    "encoder_prompts.jsonl": "75d42815a30f0131a8d5d34bf96efe9f2233ccb7df03088602ecf95bfe6e1d71",
+    "predictions.csv": "c88331e5425574b7560cb2ef6dfd8bd228b282cead10205af396d75a030471e3",
+    "per_user.json": "a28ecaa9de3a23cc4fdfb706d966f6022715d309f04db60293b65f87a594d6b0",
+    "metrics.json": "7d6e0a2ca34f85f10b399f4e643b132a438a051523357bd5bb4838a096b53e8e"
+  },
+  "reply_source": "Recorded native Qwen3-1.7B FP16 generations from frozen VAL and DEV",
+  "reran_model_for_teaching": false
+}

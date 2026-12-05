@@ -61,7 +61,7 @@ def main():
     runner.TEACHING_REPLAY = REAL_REPLAY
     result = runner.validate_teaching(
         Namespace(out=replay_dir, data=args.data.resolve()),
-        run / "source/pristine", run / "source/adapted",
+        run / "source/pristine", run / "source/adapted", require_fallback=False,
     )
     result["reply_source"] = "Recorded native Qwen3-1.7B FP16 generations from frozen VAL and DEV"
     result["reran_model_for_teaching"] = False

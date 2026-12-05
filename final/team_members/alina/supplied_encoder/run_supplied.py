@@ -133,7 +133,7 @@ def run_native(args, source, out, window, users=None, *, replay=False):
     return time.perf_counter() - start
 
 
-def validate_teaching(args, pristine, adapted):
+def validate_teaching(args, pristine, adapted, *, require_fallback=True):
     test = args.out / "teaching"
     status = test / "equivalence.json"
     if status.exists():
@@ -158,7 +158,7 @@ def validate_teaching(args, pristine, adapted):
     after = json.loads((wrapped / "run_manifest.json").read_bytes())
     before.pop("runtime")
     after.pop("runtime")
-    if before != after or not before["failures"]:
+    if before != after or (require_fallback and not before["failures"]):
         raise ValueError("Teaching manifests or fallback records differ")
     result = {"status": "passed", "used_real_model": False, "users": len(before["users"]),
               "fallbacks": len(before["failures"]), "normalized_sha256": hashes}

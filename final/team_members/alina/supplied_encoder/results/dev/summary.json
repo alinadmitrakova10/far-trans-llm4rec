@@ -1,0 +1,80 @@
+{
+  "users": 2000,
+  "buyers": 310,
+  "metrics": {
+    "llmrec_encoder": {
+      "all": 0.07072020492102515,
+      "nonempty": 0.45625938658725906
+    },
+    "original_text_cbf": {
+      "all": 0.07026401584828217,
+      "nonempty": 0.4533162312792398
+    },
+    "qwen_knn": {
+      "all": 0.062026851436882906,
+      "nonempty": 0.4001732350766639
+    },
+    "tfidf_knn": {
+      "all": 0.06453109245140828,
+      "nonempty": 0.4163296287187631
+    },
+    "repeat_ppr_cap10": {
+      "all": 0.08582849005671583,
+      "nonempty": 0.5537321939142957
+    }
+  },
+  "paired_bootstrap": {
+    "original_text_cbf": {
+      "all": {
+        "delta": 0.000456189072742983,
+        "lo": -0.0006170299522112882,
+        "hi": 0.0014799245444240205
+      },
+      "nonempty": {
+        "delta": 0.002943155308019245,
+        "lo": -0.0035962091521571414,
+        "hi": 0.009366994356822773
+      }
+    },
+    "qwen_knn": {
+      "all": {
+        "delta": 0.008693353484142248,
+        "lo": 0.00406372605329317,
+        "hi": 0.014166667296509235
+      },
+      "nonempty": {
+        "delta": 0.05608615151059515,
+        "lo": 0.025070467304696226,
+        "hi": 0.08778384547938124
+      }
+    }
+  },
+  "run": {
+    "model": "Qwen/Qwen3-1.7B",
+    "requested_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "resolved_revision": null,
+    "device": "cuda",
+    "dtype": "torch.float16",
+    "torch_version": "2.14.1+cu130",
+    "transformers_version": "5.24.0",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "do_sample": false,
+    "thinking": false,
+    "context_limit": 8192,
+    "adapter": "raw-count smoothed-IDF TF-IDF",
+    "adaptation_limits": "No trained MLP or paper text encoder; not a reproduction",
+    "generated_facts_validated": false,
+    "invalid_policy": "fallback",
+    "cache_hits": 774,
+    "new_calls": 0,
+    "preparation_seconds": 0.047367034999979296,
+    "backend_load_seconds": 19.059784572000126,
+    "inference_seconds": 0.197929122000005,
+    "feature_seconds": 0.04628421500001423,
+    "scoring_seconds": 12.686323334999997,
+    "asset_count": 774,
+    "native_wall_seconds": 50.52183931000013,
+    "invalid": 0,
+    "fallback": 0
+  }
+}

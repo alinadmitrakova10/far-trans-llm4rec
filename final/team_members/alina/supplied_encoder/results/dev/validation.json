@@ -1,0 +1,14 @@
+{
+  "llmrec_encoder": {
+    "method": "llmrec_encoder",
+    "status": "passed",
+    "users": 2000,
+    "rows": 20000
+  },
+  "original_text_cbf": {
+    "method": "original_text_cbf",
+    "status": "passed",
+    "users": 2000,
+    "rows": 20000
+  }
+}
