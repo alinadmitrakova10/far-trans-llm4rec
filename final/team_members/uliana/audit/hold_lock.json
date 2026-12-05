@@ -1,0 +1,33 @@
+{
+  "cutoff": "2021-03-01",
+  "horizon_days": 60,
+  "end_exclusive": "2021-04-30",
+  "user_order": "ascending (SHA-256 of UTF-8 string '42:' + user_id, user_id)",
+  "seed": 42,
+  "hw2_protocol_hash": "50efd4aeb415ba6f0c66dd0793a7c2033cdc32a42b86b58eebbca3e81eaf3417",
+  "hw2_users_excluded": 100,
+  "hw2_users_in_warm": 79,
+  "warm_users": 8293,
+  "warm_users_after_hw2_exclusion": 8214,
+  "users": 2000,
+  "users_sha256": "18f1cd3d9492e517f4bcc6cf229e33e0ef2093924483d1663aeadd907f192f94",
+  "eligible_assets": 757,
+  "nonempty_truth_users": 575,
+  "relevant_pairs": 1471,
+  "cap_lock_sha256": "a92624a662948dfe82a590061c963e281f03e1645b1666daa96a10b0c300fef5",
+  "caps": {
+    "repeat_ppr_cap": {
+      "cap": 10,
+      "half_life_days": 45,
+      "base": {
+        "restart": 0.4,
+        "iterations": 6
+      }
+    },
+    "repeat_pop_cap": {
+      "cap": 10,
+      "half_life_days": 45
+    }
+  },
+  "dev_protocol_sha256": "86eddaf08ba934d92f670ffc491cc979943784a4d21b45ae1c15891e11b36e85"
+}
