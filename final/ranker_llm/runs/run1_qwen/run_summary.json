@@ -1,0 +1,29 @@
+{
+  "run": "run1_qwen",
+  "status": "stopped_val_invalid_rate",
+  "stages": {
+    "val": {
+      "answers": 199,
+      "valid": 162,
+      "fallback": 37,
+      "repaired": 0,
+      "input_tokens": {
+        "median": 2149,
+        "sum": 432512,
+        "mean": 2173.427135678392
+      },
+      "output_tokens": {
+        "median": 63,
+        "sum": 15170,
+        "mean": 76.23115577889448
+      },
+      "seconds": {
+        "median": 2.8814609570000016,
+        "sum": 706.8696219139999,
+        "mean": 3.5521086528341703
+      },
+      "prompt_sha256": "0d68dc6dff508c0edb7349cc2e8a5b9f3b66a25ba0089cfc4ff39bb9beaeae20"
+    }
+  },
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+}

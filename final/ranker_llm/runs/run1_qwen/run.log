@@ -1,0 +1,23 @@
+run1_qwen: Tesla T4, CUDA 13.0, model load 29.46s
+val: resuming at 0/199
+val: 10/199
+val: 20/199
+val: 30/199
+val: 40/199
+val: 50/199
+val: 60/199
+val: 70/199
+val: 80/199
+val: 90/199
+val: 100/199
+val: 110/199
+val: 120/199
+val: 130/199
+val: 140/199
+val: 150/199
+val: 160/199
+val: 170/199
+val: 180/199
+val: 190/199
+val: 199/199
+val {'answers': 199, 'valid': 162, 'fallback': 37, 'repaired': 0, 'input_tokens': {'median': 2149, 'sum': 432512, 'mean': 2173.427135678392}, 'output_tokens': {'median': 63, 'sum': 15170, 'mean': 76.23115577889448}, 'seconds': {'median': 2.8814609570000016, 'sum': 706.8696219139999, 'mean': 3.5521086528341703}, 'prompt_sha256': '0d68dc6dff508c0edb7349cc2e8a5b9f3b66a25ba0089cfc4ff39bb9beaeae20'}

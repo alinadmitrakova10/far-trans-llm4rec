@@ -2,3 +2,5 @@
 /lambdamart/model.txt -text whitespace=cr-at-eol
 /notebooks/*.ipynb -text
 /bundle/*.zip -text
+/runs/** -text whitespace=cr-at-eol
+/runs/**/nvidia-smi.log -whitespace

@@ -1,0 +1,5 @@
+{
+  "run": "run1_qwen",
+  "bundle_manifest_sha256": "115d1813e1c0ceac7943fb4eab609d0f37291d18748b41c9c6affd2a7b3bb83f",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+}

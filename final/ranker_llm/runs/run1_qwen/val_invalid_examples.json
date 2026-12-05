@@ -1,0 +1,27 @@
+[
+  {
+    "id": "val:VAL0008",
+    "error": "Require exactly ten string aliases",
+    "text": "[\n  \"A08\", \"HELLENIC TELECOM ORGANIZATION SA\",\n  \"A01\", \"EUROBANK ERGASIAS SERVICES AND HOLDINGS S.A.\",\n  \"A20\", \"PIRAEUS FINANCIAL HOLDINGS S.A.\",\n  \"A19\", \"ALPHA SERVICES AND HOLDINGS S.A.\",\n  \"A05\", \"OPAP SA\",\n  \"A02\", \"HELLENIC TELECOM ORGANIZATION SA\",\n  \"A15\", \"ATTICA BANK S.A.\",\n  \"A04\", \"MARFIN INVESTEMENT GROUP S.A.\",\n  \"A17\", \"AEGEAN AIRLINES\",\n  \"A13\", \"HELLENiQ ENERGY HOLDINGS S.A.\"\n]"
+  },
+  {
+    "id": "val:VAL0015",
+    "error": "Require exactly ten string aliases",
+    "text": "[\n  \"A12\", \"NATIONAL BANK OF GREECE\",\n  \"A29\", \"TERNA ENERGY S.A. (CR)\",\n  \"A22\", \"VIOHALCO SA (el-GR)\",\n  \"A13\", \"HELLENiQ ENERGY HOLDINGS S.A.\",\n  \"A25\", \"IKTINOS HELLAS S.A (CR)\",\n  \"A09\", \"UNIBIOS HOLDINGS S.A.\",\n  \"A11\", \"FOURLIS  S.A.(CR)\",\n  \"A04\", \"INTRACOM S.A. HOLDINGS (CR)\",\n  \"A26\", \"ALPHA SERVICES AND HOLDINGS S.A.\"\n]"
+  },
+  {
+    "id": "val:VAL0029",
+    "error": "Alias outside candidates",
+    "text": "[\n  \"A22\",\n  \"A17\",\n  \"A29\",\n  \"A12\",\n  \"A21\",\n  \"A08\",\n  \"A03\",\n  \"A09\",\n  \"A19\",\n  \"A26\"\n]"
+  },
+  {
+    "id": "val:VAL0032",
+    "error": "Require exactly ten string aliases",
+    "text": "[\n  \"A17\", \"NATIONAL BANK OF GREECE\",\n  \"A05\", \"COCA COLA HELLENIC BOTTLING CO AG\",\n  \"A18\", \"HELLENiQ ENERGY HOLDINGS S.A.\",\n  \"A24\", \"ATTICA HOLDINGS S.A. (CR)\",\n  \"A29\", \"JUMBO S.A. (CR)\",\n  \"A19\", \"QUALITY AND RELIABILITY S.A.(CR)\",\n  \"A28\", \"TERNA ENERGY S.A. (CR)\",\n  \"A21\", \"INTRALOT SA\",\n  \"A20\", \"CENERGY HOLDINGS SA\"\n]"
+  },
+  {
+    "id": "val:VAL0036",
+    "error": "Require exactly ten string aliases",
+    "text": "[\n  \"A14\", \"NATIONAL BANK OF GREECE\",\n  \"A06\", \"OPAP SA\",\n  \"A18\", \"AEGEAN AIRLINES\",\n  \"A16\", \"ATTICA BANK S.A\",\n  \"A12\", \"PPC SA\",\n  \"A08\", \"MYTILINAIOS SA\",\n  \"A19\", \"ALPHA SERVICES AND HOLDINGS S.A.\",\n  \"A02\", \"HELLENIC TELECOM ORGANIZATION SA\",\n  \"A09\", \"HELLENIC EXCHANGES-ATHENS STOCK EXCHANGE S.A.\",\n  \"A10\", \"LAMDA DEVELOPMENT S.A. (CR)\"\n]"
+  }
+]
