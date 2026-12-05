@@ -11,7 +11,7 @@ from time import perf_counter
 from threadpoolctl import threadpool_limits
 
 from classical_data import fill_rankings, load_window
-from team_paths import hw2_root
+from team_paths import hw2_inputs
 from validate_predictions import HEADER, PROJECT, validate
 
 
@@ -36,9 +36,9 @@ def sha256(path):
 
 def inputs(starter_path=None, source_dir=None):
     frozen = read_json(PROJECT / "DEV_PROTOCOL.json")
-    hw2 = hw2_root(PROJECT.parent)
-    starter_path = starter_path or hw2 / Path(frozen["starter"]["local_hw2_path"]).relative_to("project_group_2module")
-    source_dir = source_dir or hw2 / Path(frozen["data_directory"]).relative_to("project_group_2module")
+    _, default_starter, default_data = hw2_inputs(PROJECT)
+    starter_path = starter_path or default_starter
+    source_dir = source_dir or default_data
     if sha256(starter_path) != frozen["starter"]["sha256"]:
         raise ValueError("Starter SHA-256 differs from DEV_PROTOCOL.json")
     for name, expected in frozen["source_csv_sha256"].items():

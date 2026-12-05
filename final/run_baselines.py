@@ -13,15 +13,13 @@ from time import perf_counter
 from types import SimpleNamespace
 
 if __package__:
-    from .scripts.team_paths import hw2_root
+    from .scripts.team_paths import hw2_inputs
 else:
-    from scripts.team_paths import hw2_root
+    from scripts.team_paths import hw2_inputs
 
 
 PROJECT = Path(__file__).resolve().parent
-HW2 = hw2_root(PROJECT.parent)
-SOURCE = HW2 / "data/hw2/inputs/starter_used_in_colab.py"
-DATA = HW2 / "data/hw2/temporal/raw"
+HW2_REFERENCES, SOURCE, DATA = hw2_inputs(PROJECT)
 METHODS = ("popularity", "cbf", "latest_buy", "latest_buy_or_sell")
 SCORES = ("ndcg_at_10", "ndcg_at_10_nonempty")
 COUNTS = ("users", "nonempty_truth_users", "empty_truth_users")
@@ -53,7 +51,7 @@ def require(condition, message):
 
 
 def check_inputs(starter, data):
-    sources = read_json(HW2 / "hw2/SOURCES.json")
+    sources = read_json(HW2_REFERENCES / "SOURCES.json")
     expected_starter = sources["local_input_sha256"]["starter_used_in_colab.py"]
     require(sha256(starter) == expected_starter, f"Starter SHA-256 differs: {starter}")
     for name, expected in sources["source_csv_sha256"].items():
@@ -78,7 +76,7 @@ def run_starter(starter, data, window, *flags):
 
 
 def repro(starter, data, sources):
-    reference = read_json(HW2 / "hw2/JUNE_RESULTS.json")["shared_baselines"]
+    reference = read_json(HW2_REFERENCES / "JUNE_RESULTS.json")["shared_baselines"]
     metrics, protocol, _ = run_starter(starter, data, "repro")
     methods = metrics["methods"]
     require(set(methods) == set(reference) == set(METHODS), "Unexpected methods")
@@ -95,7 +93,7 @@ def repro(starter, data, sources):
         "Стартер запущен с настройками HW2 по умолчанию. Cutoff — 2021-06-01, "
         "правый край окна — 2021-07-01 (исключительно), warm, candidate count 50, k=10, повторы разрешены.",
         "Сравнение выполнено с `shared_baselines` в "
-        "[HW2 JUNE_RESULTS.json](../project_group_2module/hw2/JUNE_RESULTS.json).",
+        "[HW2 JUNE_RESULTS.json](inputs/hw2/JUNE_RESULTS.json).",
         "",
         f"Хеш протокола HW2 — `{sources['protocol_hash']}`.",
         f"Хеш нового прогона — `{protocol['protocol_hash']}`.",
@@ -125,7 +123,7 @@ def freeze(starter_path, data, sources):
     repro_protocol = read_json(repro_dir / "protocol.json")
     reported_hash = repro_protocol.pop("protocol_hash")
     computed_hash = hashlib.sha256(json.dumps(repro_protocol, sort_keys=True).encode()).hexdigest()
-    reference = read_json(HW2 / "hw2/JUNE_RESULTS.json")["shared_baselines"]
+    reference = read_json(HW2_REFERENCES / "JUNE_RESULTS.json")["shared_baselines"]
     observed = read_json(repro_dir / "metrics.json")["methods"]
     require(reported_hash == computed_hash == sources["protocol_hash"],
             "Run a successful HW2 reproduction before freezing VAL and DEV.")

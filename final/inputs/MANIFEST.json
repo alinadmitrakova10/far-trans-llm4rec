@@ -1,0 +1,16 @@
+{
+  "hw2/SOURCES.json": {
+    "sha256": "11cc7830c0bd0d1b46b0f4ce96054f03daf07d2205f39e7c4166020ef694005e",
+    "source": "https://github.com/dbabikova/RecSys-LLMs/blob/815bcfedecbbe5947c81f1b8484c5e6772893de9/project_group_2module/hw2/SOURCES.json"
+  },
+  "hw2/JUNE_RESULTS.json": {
+    "sha256": "f5134edba75339abd0208b8dde2ddf9ab48264799f1dfe68346ffca39c8d85f1",
+    "source": "https://github.com/dbabikova/RecSys-LLMs/blob/815bcfedecbbe5947c81f1b8484c5e6772893de9/project_group_2module/hw2/JUNE_RESULTS.json"
+  },
+  "starter_used_in_colab.py": {
+    "sha256": "bf6b7c0b0b271e057e82547eff23738e65bc9cdbb626703d13d1801ff99aab80",
+    "upstream_sha256": "c19b21adeb824737d09835fb5b8818e2d310fee83e5af909eaf8897ea1705b24",
+    "source": "https://github.com/dryjins/RecSys-LLMs/blob/08d4e7343f65dc1ffe11113d11b497c74d163d4c/project/far-trans/starter.py",
+    "transform": "Append exactly one LF byte"
+  }
+}
