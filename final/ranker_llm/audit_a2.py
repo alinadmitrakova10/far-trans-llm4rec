@@ -17,7 +17,9 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def audit(directory, run):
+def audit(directory, run, *, val_only=False):
+    if val_only and run != "run2_llmrank":
+        raise ValueError("A partial audit is supported only for the independent LLMRank VAL stage")
     archive_path = ROOT / "bundle/ranker_llm_t4.zip"
     if digest(archive_path.read_bytes()) != ZIP_SHA:
         raise ValueError("The local A1 archive changed")
@@ -53,7 +55,8 @@ def audit(directory, run):
             raise ValueError("Runtime, checkpoint or GPU do not match the run contract")
 
         stages = {}
-        for stage in RUNS[run]:
+        expected_stages = RUNS[run][:1] if val_only else RUNS[run]
+        for stage in expected_stages:
             path = directory / stage / "raw_generations.jsonl"
             if not path.is_file() and report["status"] == "stopped_val_invalid_rate" and stage != "val":
                 continue
@@ -81,9 +84,11 @@ def audit(directory, run):
         expected_stop = run == "run1_qwen" and stages["val"]["fallback"] * 10 > stages["val"]["answers"]
         if expected_stop and (report["status"] != "stopped_val_invalid_rate" or set(stages) != {"val"}):
             raise ValueError("The VAL gate did not stop the run")
-        if not expected_stop and (report["status"] != "complete" or tuple(stages) != RUNS[run]):
+        allowed_status = {"in_progress", "complete"} if val_only else {"complete"}
+        if not expected_stop and (report["status"] not in allowed_status or tuple(stages) != expected_stages):
             raise ValueError("The expected run is not complete")
-        return {"run": run, "status": report["status"], "stages": stages, "environment": environments}
+        status = "val_verified" if val_only else report["status"]
+        return {"run": run, "status": status, "stages": stages, "environment": environments}
 
 
 if __name__ == "__main__":

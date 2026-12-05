@@ -1,0 +1,12 @@
+{
+  "mode": "original_zip",
+  "a1_zip_sha256": "6247abff01e7843d8a7c5ac6b56642bc08997d238ad1ee8485894fbd799a6d69",
+  "manifest_sha256": "115d1813e1c0ceac7943fb4eab609d0f37291d18748b41c9c6affd2a7b3bb83f",
+  "prompt_files_sha256": {
+    "prompts/ablation.jsonl": "dd38576b65d0c77350e1225e01060b495dbc3fe0a9e7b281eac67493f04eeb9e",
+    "prompts/dev.jsonl": "300a96f4e3881d3eb1b6a69368069ab7a4aa2cda3d8460a72fcdb3c1fb409b0b",
+    "prompts/llmrank_dev.jsonl": "184cd2a86fa2bb93db34d960a8a55b982c627a88a23d49839fdda981936f91f1",
+    "prompts/llmrank_val.jsonl": "fe3638b693dbdf39fbf3320c126c64c5d7e9427d5630b4b4e30eca4d4b936169",
+    "prompts/val.jsonl": "0d68dc6dff508c0edb7349cc2e8a5b9f3b66a25ba0089cfc4ff39bb9beaeae20"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "calls": 199,
+  "invalid": 77,
+  "fallback": 77,
+  "repaired": 10,
+  "per_client": {
+    "seconds": 6.807523991437188,
+    "input_tokens": 3980.361809045226,
+    "output_tokens": 143.2211055276382
+  },
+  "per_1000_clients": {
+    "seconds": 6807.523991437188,
+    "input_tokens": 3980361.809045226,
+    "output_tokens": 143221.1055276382
+  }
+}
