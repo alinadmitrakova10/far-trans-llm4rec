@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "used_real_model": false,
+  "users": 100,
+  "fallbacks": 162,
+  "normalized_sha256": {
+    "encoder_prompts.jsonl": "75d42815a30f0131a8d5d34bf96efe9f2233ccb7df03088602ecf95bfe6e1d71",
+    "predictions.csv": "edc82b263e96a41b3dfa79e50d01d00e2705a330b0e007b8ae73ed515c8d8056",
+    "per_user.json": "00e014f0092104e710fb77cd228f552bcd0758a86475a160cf18ae8d6b2534ad",
+    "metrics.json": "9313fb627c4f2750546761fdb3122d74c92f529e1c733c76ef0b3789a278fc75"
+  }
+}
