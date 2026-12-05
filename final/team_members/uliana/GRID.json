@@ -1,0 +1,14 @@
+{
+  "profile_half_life_days": [null, 45, 120],
+  "selection_split": "val",
+  "selection_metric": "mean nDCG@10 all of TF-IDF and Qwen with the same profile settings",
+  "tie_break": "first candidate in the grid",
+  "hybrid": {
+    "selection_metric": "mean nDCG@10 all of both embedding fills; select separately from standalone",
+    "team_control": "repeat_ppr_cap",
+    "repeat_cap": 10,
+    "novelty_definition": "absent from strictly pre-cutoff Buy history"
+  },
+  "ablation_seeds": [42, 43, 44, 45, 46, 47, 48, 49, 50, 51],
+  "bootstrap": {"replicates": 1000, "seed": 42, "percentiles": [0.025, 0.975]}
+}

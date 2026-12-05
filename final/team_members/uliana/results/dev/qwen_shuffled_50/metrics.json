@@ -1,0 +1,33 @@
+{
+  "users": 2000,
+  "nonempty_truth_users": 310,
+  "empty_truth_users": 1690,
+  "ndcg_at_10": 0.04838220903850278,
+  "ndcg_at_10_nonempty": 0.31214328411937275,
+  "relevant_count": 798,
+  "relevant_repeat": 555,
+  "relevant_new": 243,
+  "hits_at_20": 253,
+  "hits_at_20_repeat": 220,
+  "hits_at_20_new": 33,
+  "hits_at_10_new": 19,
+  "recall_at_20": 0.31704260651629074,
+  "recall_at_20_repeat": 0.3963963963963964,
+  "recall_at_20_new": 0.13580246913580246,
+  "recall_at_10_new": 0.07818930041152264,
+  "ndcg_at_10_new": 0.0037119545052280694,
+  "ndcg_at_10_new_nonempty": 0.0549919185959714,
+  "seed": 50,
+  "donors_changed": 771,
+  "vectors_changed": 645,
+  "embedding_seconds": 3.250964540988207,
+  "permutation_seconds": 0.0008570000063627958,
+  "fit_seconds": 5.305922667001141,
+  "recommend_seconds": 0.9094380829774309,
+  "prediction_validation": {
+    "method": "qwen_shuffled_50",
+    "status": "passed",
+    "users": 2000,
+    "rows": 20000
+  }
+}

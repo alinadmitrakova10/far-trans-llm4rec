@@ -1,0 +1,166 @@
+{
+  "stage": "june",
+  "cutoff": "2021-06-01",
+  "fingerprints": {
+    "DEV_PROTOCOL.json": "86eddaf08ba934d92f670ffc491cc979943784a4d21b45ae1c15891e11b36e85",
+    "GRID.json": "28170dc138a0a73567879024d2f0c2278b52db83b7676bc61a9f223e128be065",
+    "starter.py": "c19b21adeb824737d09835fb5b8818e2d310fee83e5af909eaf8897ea1705b24",
+    "run.py": "93465c12587534c45335ba38102138adae18c4575d5ff4ad05aa7fe45f82d753",
+    "asset_vectors.py": "5b1ccb2990e0a4cfe08b91404d4670f2a5933422db37bec650c9e651f97d5365"
+  },
+  "hardware": {
+    "platform": "macOS-26.2-arm64-arm-64bit",
+    "architecture": "arm64",
+    "python": "3.11.15",
+    "device": "CPU",
+    "gpu_used": false,
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.7.2",
+      "torch": "2.8.0",
+      "transformers": "4.56.2",
+      "tokenizers": "0.22.2"
+    },
+    "machine": "MacBook Air",
+    "chip": "Apple M4"
+  },
+  "max_metadata_timestamp": "2021-05-26",
+  "category_sizes": {
+    "Bond": 193,
+    "MTF": 297,
+    "Stock": 274,
+    "[MISSING]": 3
+  },
+  "conflicting_fields": {
+    "assetCategory": 3,
+    "assetSubCategory": 3,
+    "sector": 2,
+    "industry": 0
+  },
+  "methods": {
+    "tfidf": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.022469373300076603,
+      "ndcg_at_10_nonempty": 0.20426703000069638,
+      "relevant_count": 18,
+      "relevant_repeat": 12,
+      "relevant_new": 6,
+      "hits_at_20": 12,
+      "hits_at_20_repeat": 11,
+      "hits_at_20_new": 1,
+      "hits_at_10_new": 0,
+      "recall_at_20": 0.6666666666666666,
+      "recall_at_20_repeat": 0.9166666666666666,
+      "recall_at_20_new": 0.16666666666666666,
+      "recall_at_10_new": 0.0,
+      "ndcg_at_10_new": 0.0,
+      "ndcg_at_10_new_nonempty": 0.0,
+      "profile_half_life_days": null,
+      "profile_preparation_seconds": 0.0005189170187804848,
+      "recommend_seconds": 0.018327875004615635,
+      "fit_transform_seconds": 0.0009944170014932752,
+      "fit_seconds": 0.29923058400163427,
+      "normalization_seconds": 0.00012224999954923987,
+      "embedding_seconds": 0.0009944170014932752,
+      "vector_shape": [
+        767,
+        145
+      ],
+      "prediction_validation": {
+        "method": "tfidf",
+        "status": "passed",
+        "users": 100,
+        "rows": 1000
+      }
+    },
+    "qwen": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.027606846837472353,
+      "ndcg_at_10_nonempty": 0.2509713348861123,
+      "relevant_count": 18,
+      "relevant_repeat": 12,
+      "relevant_new": 6,
+      "hits_at_20": 11,
+      "hits_at_20_repeat": 11,
+      "hits_at_20_new": 0,
+      "hits_at_10_new": 0,
+      "recall_at_20": 0.6111111111111112,
+      "recall_at_20_repeat": 0.9166666666666666,
+      "recall_at_20_new": 0.0,
+      "recall_at_10_new": 0.0,
+      "ndcg_at_10_new": 0.0,
+      "ndcg_at_10_new_nonempty": 0.0,
+      "profile_half_life_days": null,
+      "profile_preparation_seconds": 0.0005189170187804848,
+      "recommend_seconds": 0.04602583299856633,
+      "settings": {
+        "model": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "device": "cpu",
+        "dtype": "float32",
+        "attention_implementation": "sdpa",
+        "padding_side": "left",
+        "batch_size": 16,
+        "max_input_tokens": 128,
+        "torch_threads": 4,
+        "pooling": "last non-padding token",
+        "cache": false,
+        "prompt": null,
+        "generation": null,
+        "finetuning": false,
+        "add_special_tokens": true,
+        "truncation": false,
+        "deduplicate_identical_texts": true
+      },
+      "resolve_files_seconds": 7.920025382190943e-07,
+      "model_files_sha256": {
+        "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+        "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+        "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+        "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+      },
+      "verify_model_files_seconds": 0.4199723750061821,
+      "load_model_and_tokenizer_seconds": 0.39165925001725554,
+      "unexpected_checkpoint_keys": [],
+      "loaded_model_class": "Qwen3Model",
+      "loaded_dtype": "torch.float32",
+      "loaded_device": "cpu",
+      "tokenizer_class": "Qwen2TokenizerFast",
+      "pad_token_id": 151643,
+      "torch_interop_threads": 1,
+      "deterministic_algorithms": true,
+      "distinct_texts_encoded": 142,
+      "input_tokens_min": 19,
+      "input_tokens_max": 29,
+      "tokenization_seconds": 0.005511583964107558,
+      "forward_and_pool_seconds": 3.4634819579951,
+      "fit_seconds": 5.456178542022826,
+      "normalization_seconds": 0.0006079169979784638,
+      "embedding_seconds": 3.4689935419592075,
+      "vector_shape": [
+        767,
+        1024
+      ],
+      "prediction_validation": {
+        "method": "qwen",
+        "status": "passed",
+        "users": 100,
+        "rows": 1000
+      }
+    }
+  },
+  "expected_ndcg_at_10": {
+    "tfidf": 0.022469373300076603,
+    "qwen": 0.027606846837472356
+  },
+  "deviations": {
+    "tfidf": 0.0,
+    "qwen": -3.469446951953614e-18
+  },
+  "passed": true
+}

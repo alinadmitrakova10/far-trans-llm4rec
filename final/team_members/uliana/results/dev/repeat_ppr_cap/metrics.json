@@ -1,0 +1,42 @@
+{
+  "users": 2000,
+  "nonempty_truth_users": 310,
+  "empty_truth_users": 1690,
+  "ndcg_at_10": 0.08582849005671572,
+  "ndcg_at_10_nonempty": 0.553732193914295,
+  "relevant_count": 798,
+  "relevant_repeat": 555,
+  "relevant_new": 243,
+  "hits_at_20": 516,
+  "hits_at_20_repeat": 443,
+  "hits_at_20_new": 73,
+  "hits_at_10_new": 33,
+  "recall_at_20": 0.6466165413533834,
+  "recall_at_20_repeat": 0.7981981981981981,
+  "recall_at_20_new": 0.3004115226337449,
+  "recall_at_10_new": 0.13580246913580246,
+  "ndcg_at_10_new": 0.0049071178735061735,
+  "ndcg_at_10_new_nonempty": 0.07269804257046183,
+  "params": {
+    "cap": 10,
+    "half_life_days": 45,
+    "base": {
+      "restart": 0.4,
+      "iterations": 6
+    }
+  },
+  "fit_seconds": 0.006143249978777021,
+  "recommend_seconds": 0.04023287500604056,
+  "embedding_seconds": 0.0,
+  "prefix_fit_seconds": 0.003135916980681941,
+  "top10_source": "published team predictions",
+  "tail_source": "frozen PPR and popularity after the published Top-10",
+  "local_ppr_top10_different_users": 0,
+  "local_repeat_prefix_different_users": 0,
+  "prediction_validation": {
+    "method": "repeat_ppr_cap",
+    "status": "passed",
+    "users": 2000,
+    "rows": 20000
+  }
+}
