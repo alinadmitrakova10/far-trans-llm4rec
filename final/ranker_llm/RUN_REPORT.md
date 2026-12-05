@@ -4,10 +4,10 @@
 
 | Прогон | Статус | Приватный kernel |
 | --- | --- | --- |
-| RUN-1 · Qwen | Черновик импортирован, приватный вход подключён. Запуск ждёт согласия на GPU T4 x2 | [RUN-1](https://www.kaggle.com/code/darybabikova/far-trans-a2-run-1-qwen/edit) |
-| RUN-2 · LLMRank | Ноутбук подготовлен локально. Kernel предстоит создать после разрешения конфигурации GPU | — |
+| RUN-1 · Qwen | Версия №1 принята в очередь Kaggle с GPU T4 x2 | [RUN-1](https://www.kaggle.com/code/darybabikova/far-trans-a2-run-1-qwen/edit) |
+| RUN-2 · LLMRank | Ноутбук импортирован и приватный вход подключён. Запуск после проверки порога VAL | [RUN-2](https://www.kaggle.com/code/darybabikova/far-trans-a2-run-2-llmrank/edit) |
 
-[Приватный датасет A2](https://www.kaggle.com/datasets/darybabikova/far-trans-team-5-a2-frozen-bundle) содержит замороженный бандл A1. В меню ускорителей Kaggle показан GPU T4 x2. Автопроверка отклонила его выбор и запросила отдельное согласие на двухкарточную конфигурацию. Лог ДЗ9 подтверждает две Tesla T4 для предыдущего прогона. Фактической проверки квоты запуском пока не было.
+[Приватный датасет A2](https://www.kaggle.com/datasets/darybabikova/far-trans-team-5-a2-frozen-bundle) содержит замороженный бандл A1. Пользователь подтвердил GPU T4 x2. После перезагрузки редактора Kaggle принял Save & Run All для RUN-1. Статус очереди подтверждён для версии №1.
 
 ## Проверки подготовки
 
