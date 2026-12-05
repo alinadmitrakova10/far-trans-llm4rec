@@ -1,0 +1,326 @@
+{
+  "val": {
+    "published": {
+      "repeat_ppr_cap10": {
+        "users": 199,
+        "totals": {
+          "all": 557,
+          "repeat": 389,
+          "new": 168
+        },
+        "hits": {
+          "all": 332,
+          "repeat": 282,
+          "new": 50
+        },
+        "recall_all": 0.5960502692998204,
+        "recall_repeat": 0.7249357326478149,
+        "recall_new": 0.2976190476190476,
+        "sha256": "60b4c84b269c7c12047fab0ff8e72896182e9df58a142885e7d29f80633ae91d"
+      }
+    },
+    "regenerated": {
+      "history_ppr": {
+        "users": 2000,
+        "totals": {
+          "all": 1087,
+          "repeat": 682,
+          "new": 405
+        },
+        "hits": {
+          "all": 812,
+          "repeat": 645,
+          "new": 167
+        },
+        "recall_all": 0.7470101195952162,
+        "recall_repeat": 0.9457478005865103,
+        "recall_new": 0.4123456790123457,
+        "sha256": "921c9ad0c982f1f2aee3695e85287fed46a6ad51b223370f7e2e55d05cf587bf",
+        "published_hits": {
+          "all": 812,
+          "repeat": 645,
+          "new": 167
+        },
+        "same_hit_counts": true,
+        "changed_top10_users": 0
+      },
+      "u1": {
+        "users": 2000,
+        "totals": {
+          "all": 1087,
+          "repeat": 682,
+          "new": 405
+        },
+        "hits": {
+          "all": 703,
+          "repeat": 644,
+          "new": 59
+        },
+        "recall_all": 0.6467341306347746,
+        "recall_repeat": 0.9442815249266863,
+        "recall_new": 0.145679012345679,
+        "sha256": "c35de11b50fba6ff89712b902251c5b6d98805514e60d8371a9d8c289d787eee",
+        "published_hits": {
+          "all": 703,
+          "repeat": 644,
+          "new": 59
+        },
+        "same_hit_counts": true,
+        "changed_top10_users": 0
+      },
+      "tfidf_d2": {
+        "users": 2000,
+        "totals": {
+          "all": 1087,
+          "repeat": 682,
+          "new": 405
+        },
+        "hits": {
+          "all": 724,
+          "repeat": 547,
+          "new": 177
+        },
+        "recall_all": 0.6660533578656854,
+        "recall_repeat": 0.8020527859237536,
+        "recall_new": 0.43703703703703706,
+        "sha256": "373c27cd0bd52b8113dc54b8b9e9a09f07f693e7f14569b21bb01a6056130012",
+        "published_hits": {
+          "all": 724,
+          "repeat": 547,
+          "new": 177
+        },
+        "same_hit_counts": true,
+        "changed_top10_users": 2
+      }
+    },
+    "matched_10_plus": {
+      "repeat_ppr_cap10": {
+        "users": 199,
+        "totals": {
+          "all": 557,
+          "repeat": 389,
+          "new": 168
+        },
+        "hits": {
+          "all": 332,
+          "repeat": 282,
+          "new": 50
+        },
+        "recall_all": 0.5960502692998204,
+        "recall_repeat": 0.7249357326478149,
+        "recall_new": 0.2976190476190476,
+        "sha256": "60b4c84b269c7c12047fab0ff8e72896182e9df58a142885e7d29f80633ae91d"
+      },
+      "history_ppr": {
+        "users": 199,
+        "totals": {
+          "all": 557,
+          "repeat": 389,
+          "new": 168
+        },
+        "hits": {
+          "all": 385,
+          "repeat": 352,
+          "new": 33
+        },
+        "recall_all": 0.6912028725314183,
+        "recall_repeat": 0.9048843187660668,
+        "recall_new": 0.19642857142857142
+      },
+      "u1": {
+        "users": 199,
+        "totals": {
+          "all": 557,
+          "repeat": 389,
+          "new": 168
+        },
+        "hits": {
+          "all": 362,
+          "repeat": 351,
+          "new": 11
+        },
+        "recall_all": 0.6499102333931778,
+        "recall_repeat": 0.9023136246786633,
+        "recall_new": 0.06547619047619048
+      },
+      "tfidf_d2": {
+        "users": 199,
+        "totals": {
+          "all": 557,
+          "repeat": 389,
+          "new": 168
+        },
+        "hits": {
+          "all": 317,
+          "repeat": 260,
+          "new": 57
+        },
+        "recall_all": 0.5691202872531418,
+        "recall_repeat": 0.6683804627249358,
+        "recall_new": 0.3392857142857143
+      }
+    }
+  },
+  "dev": {
+    "published": {
+      "repeat_ppr_cap10": {
+        "users": 215,
+        "totals": {
+          "all": 510,
+          "repeat": 367,
+          "new": 143
+        },
+        "hits": {
+          "all": 279,
+          "repeat": 255,
+          "new": 24
+        },
+        "recall_all": 0.5470588235294118,
+        "recall_repeat": 0.6948228882833788,
+        "recall_new": 0.16783216783216784,
+        "sha256": "28003ade4c2c9cb9889fdad65938420af4392c2790dedf2593103cb0e429342d"
+      }
+    },
+    "regenerated": {
+      "history_ppr": {
+        "users": 2000,
+        "totals": {
+          "all": 798,
+          "repeat": 555,
+          "new": 243
+        },
+        "hits": {
+          "all": 559,
+          "repeat": 501,
+          "new": 58
+        },
+        "recall_all": 0.7005012531328321,
+        "recall_repeat": 0.9027027027027027,
+        "recall_new": 0.23868312757201646,
+        "sha256": "3264dfd8f3fc90fb7740d4c596f84b61355042193826e8f3e5013f121dd48688",
+        "published_hits": {
+          "all": 559,
+          "repeat": 501,
+          "new": 58
+        },
+        "same_hit_counts": true,
+        "changed_top10_users": 0
+      },
+      "u1": {
+        "users": 2000,
+        "totals": {
+          "all": 798,
+          "repeat": 555,
+          "new": 243
+        },
+        "hits": {
+          "all": 520,
+          "repeat": 503,
+          "new": 17
+        },
+        "recall_all": 0.6516290726817042,
+        "recall_repeat": 0.9063063063063063,
+        "recall_new": 0.06995884773662552,
+        "sha256": "fdcad48659388f0af9e610fb36b9d53958ec9fc1ce4fc83c1196b6f494b5ae0c",
+        "published_hits": {
+          "all": 520,
+          "repeat": 503,
+          "new": 17
+        },
+        "same_hit_counts": true,
+        "changed_top10_users": 0
+      },
+      "tfidf_d2": {
+        "users": 2000,
+        "totals": {
+          "all": 798,
+          "repeat": 555,
+          "new": 243
+        },
+        "hits": {
+          "all": 498,
+          "repeat": 430,
+          "new": 68
+        },
+        "recall_all": 0.6240601503759399,
+        "recall_repeat": 0.7747747747747747,
+        "recall_new": 0.27983539094650206,
+        "sha256": "7017f0ffa4f9f119592291fbe7a84dae5ccf4c97383afe379c19022767478050",
+        "published_hits": {
+          "all": 498,
+          "repeat": 430,
+          "new": 68
+        },
+        "same_hit_counts": true,
+        "changed_top10_users": 5
+      }
+    },
+    "matched_10_plus": {
+      "repeat_ppr_cap10": {
+        "users": 215,
+        "totals": {
+          "all": 510,
+          "repeat": 367,
+          "new": 143
+        },
+        "hits": {
+          "all": 279,
+          "repeat": 255,
+          "new": 24
+        },
+        "recall_all": 0.5470588235294118,
+        "recall_repeat": 0.6948228882833788,
+        "recall_new": 0.16783216783216784,
+        "sha256": "28003ade4c2c9cb9889fdad65938420af4392c2790dedf2593103cb0e429342d"
+      },
+      "history_ppr": {
+        "users": 215,
+        "totals": {
+          "all": 510,
+          "repeat": 367,
+          "new": 143
+        },
+        "hits": {
+          "all": 323,
+          "repeat": 313,
+          "new": 10
+        },
+        "recall_all": 0.6333333333333333,
+        "recall_repeat": 0.8528610354223434,
+        "recall_new": 0.06993006993006994
+      },
+      "u1": {
+        "users": 215,
+        "totals": {
+          "all": 510,
+          "repeat": 367,
+          "new": 143
+        },
+        "hits": {
+          "all": 317,
+          "repeat": 315,
+          "new": 2
+        },
+        "recall_all": 0.6215686274509804,
+        "recall_repeat": 0.8583106267029973,
+        "recall_new": 0.013986013986013986
+      },
+      "tfidf_d2": {
+        "users": 215,
+        "totals": {
+          "all": 510,
+          "repeat": 367,
+          "new": 143
+        },
+        "hits": {
+          "all": 269,
+          "repeat": 247,
+          "new": 22
+        },
+        "recall_all": 0.5274509803921569,
+        "recall_repeat": 0.6730245231607629,
+        "recall_new": 0.15384615384615385
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "protocol": "hold",
+  "python": "3.13.9",
+  "system": "macOS-26.2-arm64-arm-64bit-Mach-O",
+  "base_predictions_sha256": "731b7945c7e380c2ba6995492e5160e9cd4dd3f4abb6119a66c929f504ffc398",
+  "measurements": {
+    "popularity": {
+      "users": 2000,
+      "nonempty_truth_users": 575,
+      "empty_truth_users": 1425,
+      "ndcg_at_10": 0.1056700087833374,
+      "ndcg_at_10_nonempty": 0.36754785663769535,
+      "fit_seconds": 0.002644000021973625,
+      "recommend_seconds": 0.00020662500173784792,
+      "popularity_additions": 0,
+      "params": {},
+      "predictions_sha256": "f0ec5cf7b773d6ffd0c0df9ce3822b06b2cbe94bbc1438cf807765ecc8b7b1f4",
+      "validation": {
+        "method": "popularity",
+        "status": "passed",
+        "users": 2000,
+        "rows": 20000
+      }
+    },
+    "cbf": {
+      "users": 2000,
+      "nonempty_truth_users": 575,
+      "empty_truth_users": 1425,
+      "ndcg_at_10": 0.11284729170772818,
+      "ndcg_at_10_nonempty": 0.3925123189834024,
+      "fit_seconds": 0.0032060000230558217,
+      "recommend_seconds": 1.180568041978404,
+      "popularity_additions": 0,
+      "params": {},
+      "predictions_sha256": "a50cbf28fce70bd0348d7d42bab2e8385b2c56fc658fabcaa00bb0db2667a4c5",
+      "validation": {
+        "method": "cbf",
+        "status": "passed",
+        "users": 2000,
+        "rows": 20000
+      }
+    },
+    "latest_buy": {
+      "users": 2000,
+      "nonempty_truth_users": 575,
+      "empty_truth_users": 1425,
+      "ndcg_at_10": 0.15932133598095571,
+      "ndcg_at_10_nonempty": 0.5541611686294112,
+      "fit_seconds": 0.010345957998652011,
+      "recommend_seconds": 0.0032678339921403676,
+      "popularity_additions": 13612,
+      "params": {},
+      "predictions_sha256": "28a59724dfe9c578a857ff8624825e11a60cf50b2dced0f1008e0f5ac5347195",
+      "validation": {
+        "method": "latest_buy",
+        "status": "passed",
+        "users": 2000,
+        "rows": 20000
+      }
+    },
+    "latest_buy_or_sell": {
+      "users": 2000,
+      "nonempty_truth_users": 575,
+      "empty_truth_users": 1425,
+      "ndcg_at_10": 0.1557129682085552,
+      "ndcg_at_10_nonempty": 0.5416103242036703,
+      "fit_seconds": 0.011818250000942498,
+      "recommend_seconds": 0.0038369999965652823,
+      "popularity_additions": 12939,
+      "params": {},
+      "predictions_sha256": "e1fc33808f59e41a09a940fb7f97b4de2a869e361ec3294ed5162ace2efdc763",
+      "validation": {
+        "method": "latest_buy_or_sell",
+        "status": "passed",
+        "users": 2000,
+        "rows": 20000
+      }
+    },
+    "repeat_ppr_cap": {
+      "users": 2000,
+      "nonempty_truth_users": 575,
+      "empty_truth_users": 1425,
+      "ndcg_at_10": 0.1613700748346865,
+      "ndcg_at_10_nonempty": 0.5612872168163008,
+      "params": {
+        "cap": 10,
+        "half_life_days": 45,
+        "base": {
+          "restart": 0.4,
+          "iterations": 6
+        }
+      },
+      "fit_seconds": 0.005379959009587765,
+      "recommend_seconds": 0.02565641701221466,
+      "predictions_sha256": "5f6c4cce081ca88ec57ab11b4be18c518c7195d71f234d41397a9058b636fa41",
+      "validation": {
+        "method": "repeat_ppr_cap",
+        "status": "passed",
+        "users": 2000,
+        "rows": 20000
+      }
+    },
+    "repeat_pop_cap": {
+      "users": 2000,
+      "nonempty_truth_users": 575,
+      "empty_truth_users": 1425,
+      "ndcg_at_10": 0.16040409128243371,
+      "ndcg_at_10_nonempty": 0.5579272740258564,
+      "params": {
+        "cap": 10,
+        "half_life_days": 45
+      },
+      "fit_seconds": 0.0025170419830828905,
+      "recommend_seconds": 0.003313749999506399,
+      "predictions_sha256": "ef0029287624d0b768906f8d8defe783bd6ba553d3bd4a2f2e8abb8e59e81cea",
+      "validation": {
+        "method": "repeat_pop_cap",
+        "status": "passed",
+        "users": 2000,
+        "rows": 20000
+      }
+    }
+  },
+  "hold_lock_sha256": "4306fd7670ada6905df773607d611bcb91785f2c39bbbd8fb707d714596a780b",
+  "paired": {
+    "latest_buy_or_sell": {
+      "all": {
+        "users": 2000,
+        "delta": 0.005657106626131282,
+        "ci95": [
+          0.0021921335984729975,
+          0.009140952633489036
+        ]
+      },
+      "nonempty": {
+        "users": 575,
+        "delta": 0.01967689261263054,
+        "ci95": [
+          0.00851829638324647,
+          0.031029743829452523
+        ]
+      }
+    },
+    "repeat_pop_cap": {
+      "all": {
+        "users": 2000,
+        "delta": 0.0009659835522527649,
+        "ci95": [
+          -0.00024465911177084897,
+          0.002253237880035907
+        ]
+      },
+      "nonempty": {
+        "users": 575,
+        "delta": 0.0033599427904443995,
+        "ci95": [
+          -0.0009365316043759416,
+          0.008468913400956922
+        ]
+      }
+    }
+  }
+}
