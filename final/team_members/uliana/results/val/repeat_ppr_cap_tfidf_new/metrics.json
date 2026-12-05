@@ -1,0 +1,38 @@
+{
+  "users": 2000,
+  "nonempty_truth_users": 426,
+  "empty_truth_users": 1574,
+  "ndcg_at_10": 0.11380856067048178,
+  "ndcg_at_10_nonempty": 0.5343124914107126,
+  "relevant_count": 1087,
+  "relevant_repeat": 682,
+  "relevant_new": 405,
+  "hits_at_20": 676,
+  "hits_at_20_repeat": 575,
+  "hits_at_20_new": 101,
+  "hits_at_10_new": 49,
+  "recall_at_20": 0.6218951241950322,
+  "recall_at_20_repeat": 0.843108504398827,
+  "recall_at_20_new": 0.24938271604938272,
+  "recall_at_10_new": 0.12098765432098765,
+  "ndcg_at_10_new": 0.007923190506400123,
+  "ndcg_at_10_new_nonempty": 0.0733628750592604,
+  "profile_half_life_days": 120,
+  "profile_preparation_seconds": 0.009376958012580872,
+  "recommend_seconds": 0.3608825829869602,
+  "fit_transform_seconds": 0.0010378750157542527,
+  "fit_seconds": 0.3143720410007518,
+  "normalization_seconds": 0.00017366601969115436,
+  "embedding_seconds": 0.0010378750157542527,
+  "vector_shape": [
+    764,
+    145
+  ],
+  "shared_team_prefix_fit_seconds": 0.0029087080038152635,
+  "prediction_validation": {
+    "method": "repeat_ppr_cap_tfidf_new",
+    "status": "passed",
+    "users": 2000,
+    "rows": 20000
+  }
+}

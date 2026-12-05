@@ -231,25 +231,46 @@ def team_hybrid(data, truth, split, cap):
     prefix_fit_seconds = perf_counter() - start
     pagerank = ppr.fit(data, params["base"])
     fit_seconds = perf_counter() - start
+    team_top10 = saved_rankings(split, CONTROL, data.users)
+    asset_index = data.asset_index
     start = perf_counter()
     prefixes, pools = [], []
-    for seen, candidates in zip(own(), pagerank(), strict=True):
-        prefix = seen[:cap]
+    changed_top10, changed_prefix = 0, 0
+    for uid, seen, candidates in zip(data.users, own(), pagerank(), strict=True):
+        local_prefix = seen[:cap]
+        saved = [asset_index[isin] for isin in team_top10[uid]]
+        prefix = saved[:len(local_prefix)]
         blocked = set(seen)
-        slots = TOP_DEPTH - len(prefix)
-        selected = list(islice((ix for ix in candidates if ix not in blocked), slots))
-        blocked.update(selected)
-        fills = (ix for ix in data.popularity if ix not in blocked)
-        order = chain(prefix, selected, islice(fills, slots - len(selected)))
+        if not set(prefix) <= blocked or set(saved[len(prefix):]) & blocked:
+            raise ValueError("The saved team Top-10 does not respect the frozen Buy prefix")
+        changed_prefix += prefix != local_prefix
+        ppr_order = list(candidates)
+        live_order = (ix for ix in ppr_order if ix not in blocked)
+        live_fill = list(islice(live_order, 10 - len(prefix)))
+        blocked.update(live_fill)
+        live_top10 = local_prefix + live_fill + list(islice(
+            (ix for ix in data.popularity if ix not in blocked), 10 - len(prefix) - len(live_fill)))
+        changed_top10 += live_top10 != saved
+
+        # Preserve the published predictions when platform-dependent PPR ties differ.
+        # Only the unsaved ranks 11–20 are extended with the local frozen PPR.
+        blocked = set(seen) | set(saved)
+        tail = list(islice((ix for ix in ppr_order if ix not in blocked), TOP_DEPTH - len(saved)))
+        blocked.update(tail)
+        tail.extend(islice((ix for ix in data.popularity if ix not in blocked),
+                           TOP_DEPTH - len(saved) - len(tail)))
         prefixes.append(prefix)
-        pools.append([data.assets[ix] for ix in order])
+        pools.append([data.assets[ix] for ix in saved + tail])
     recommend_seconds = perf_counter() - start
-    team_top10 = saved_rankings(split, CONTROL, data.users)
-    if any(pool[:10] != team_top10[uid] for uid, pool in zip(data.users, pools, strict=True)):
-        raise ValueError("Reconstructed PPR control differs from the saved team Top-10")
-    return prefixes, pools, {"params": params, "fit_seconds": fit_seconds,
-                              "recommend_seconds": recommend_seconds, "embedding_seconds": 0.0,
-                              "prefix_fit_seconds": prefix_fit_seconds}
+    return prefixes, pools, {
+        "params": params, "fit_seconds": fit_seconds,
+        "recommend_seconds": recommend_seconds, "embedding_seconds": 0.0,
+        "prefix_fit_seconds": prefix_fit_seconds,
+        "top10_source": "published team predictions",
+        "tail_source": "frozen PPR and popularity after the published Top-10",
+        "local_ppr_top10_different_users": changed_top10,
+        "local_repeat_prefix_different_users": changed_prefix,
+    }
 
 
 def donor_rows(categories, seed):

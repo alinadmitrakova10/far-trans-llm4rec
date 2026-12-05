@@ -18,8 +18,8 @@
   "ndcg_at_10_new": 0.0,
   "ndcg_at_10_new_nonempty": 0.0,
   "profile_half_life_days": null,
-  "profile_preparation_seconds": 0.0005465419963002205,
-  "recommend_seconds": 0.04425100001390092,
+  "profile_preparation_seconds": 0.0005189170187804848,
+  "recommend_seconds": 0.04602583299856633,
   "settings": {
     "model": "Qwen/Qwen3-Embedding-0.6B",
     "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
@@ -39,15 +39,15 @@
     "truncation": false,
     "deduplicate_identical_texts": true
   },
-  "resolve_files_seconds": 1.1250085663050413e-06,
+  "resolve_files_seconds": 7.920025382190943e-07,
   "model_files_sha256": {
     "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
     "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
     "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
     "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
   },
-  "verify_model_files_seconds": 0.48553141599404626,
-  "load_model_and_tokenizer_seconds": 0.7018509580229875,
+  "verify_model_files_seconds": 0.4199723750061821,
+  "load_model_and_tokenizer_seconds": 0.39165925001725554,
   "unexpected_checkpoint_keys": [],
   "loaded_model_class": "Qwen3Model",
   "loaded_dtype": "torch.float32",
@@ -59,11 +59,11 @@
   "distinct_texts_encoded": 142,
   "input_tokens_min": 19,
   "input_tokens_max": 29,
-  "tokenization_seconds": 0.006702457991195843,
-  "forward_and_pool_seconds": 3.3062612080248073,
-  "fit_seconds": 9.162081832997501,
-  "normalization_seconds": 0.000615334021858871,
-  "embedding_seconds": 3.312963666016003,
+  "tokenization_seconds": 0.005511583964107558,
+  "forward_and_pool_seconds": 3.4634819579951,
+  "fit_seconds": 5.456178542022826,
+  "normalization_seconds": 0.0006079169979784638,
+  "embedding_seconds": 3.4689935419592075,
   "vector_shape": [
     767,
     1024

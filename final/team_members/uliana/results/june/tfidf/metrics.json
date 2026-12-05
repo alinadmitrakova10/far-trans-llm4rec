@@ -18,12 +18,12 @@
   "ndcg_at_10_new": 0.0,
   "ndcg_at_10_new_nonempty": 0.0,
   "profile_half_life_days": null,
-  "profile_preparation_seconds": 0.0005465419963002205,
-  "recommend_seconds": 0.01866037500440143,
-  "fit_transform_seconds": 0.003148207993945107,
-  "fit_seconds": 0.949050332972547,
-  "normalization_seconds": 0.0002510000194888562,
-  "embedding_seconds": 0.003148207993945107,
+  "profile_preparation_seconds": 0.0005189170187804848,
+  "recommend_seconds": 0.018327875004615635,
+  "fit_transform_seconds": 0.0009944170014932752,
+  "fit_seconds": 0.29923058400163427,
+  "normalization_seconds": 0.00012224999954923987,
+  "embedding_seconds": 0.0009944170014932752,
   "vector_shape": [
     767,
     145
