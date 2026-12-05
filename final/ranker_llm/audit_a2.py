@@ -38,11 +38,13 @@ def audit(directory, run):
         expected_prompts = {key: value for key, value in manifest["file_sha256"].items()
                             if key.startswith("prompts/")}
         revision = manifest["generation"]["revision"]
+        expected_manifest_sha = digest(archive.read("manifest.json"))
         if (checked["a1_zip_sha256"] != ZIP_SHA or checked["prompt_files_sha256"] != expected_prompts
-                or identity["bundle_manifest_sha256"] != digest(archive.read("manifest.json"))
+                or checked["manifest_sha256"] != expected_manifest_sha
+                or identity["bundle_manifest_sha256"] != expected_manifest_sha
                 or identity["run"] != run or report["run"] != run or identity["model_revision"] != revision
                 or report["revision"] != revision):
-            raise ValueError("Kaggle evidence differs from the frozen A1 identity")
+            raise ValueError("Run evidence differs from the frozen A1 identity")
         environments = read_jsonl(directory / "environment.jsonl")
         if not environments or any(
                 item["model_revision"] != revision or "T4" not in item["device"]
