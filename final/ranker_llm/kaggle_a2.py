@@ -30,7 +30,7 @@ def summarize(rows):
     return result
 
 
-def run_a2(bundle, model_dir, output, run):
+def run_a2(bundle, model_dir, output, run, *, before_stage=None):
     import torch
 
     if not torch.cuda.is_available() or "T4" not in torch.cuda.get_device_name():
@@ -58,6 +58,11 @@ def run_a2(bundle, model_dir, output, run):
           flush=True)
     summary = {}
     for stage in RUNS[run]:
+        if before_stage is not None:
+            wait_status = before_stage(stage)
+            if wait_status is not None:
+                report(output, manifest, run, summary, wait_status)
+                return
         details = manifest["stages"][stage]
         path = bundle / details["path"]
         digest = sha256(path)
