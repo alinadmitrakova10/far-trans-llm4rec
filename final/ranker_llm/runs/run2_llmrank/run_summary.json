@@ -1,6 +1,6 @@
 {
   "run": "run2_llmrank",
-  "status": "in_progress",
+  "status": "complete",
   "stages": {
     "llmrank_val": {
       "answers": 199,
@@ -23,6 +23,28 @@
         "mean": 6.807523991437188
       },
       "prompt_sha256": "fe3638b693dbdf39fbf3320c126c64c5d7e9427d5630b4b4e30eca4d4b936169"
+    },
+    "llmrank_dev": {
+      "answers": 215,
+      "valid": 132,
+      "fallback": 83,
+      "repaired": 13,
+      "input_tokens": {
+        "median": 3765,
+        "sum": 862530,
+        "mean": 4011.767441860465
+      },
+      "output_tokens": {
+        "median": 143,
+        "sum": 30800,
+        "mean": 143.25581395348837
+      },
+      "seconds": {
+        "median": 6.928947663999679,
+        "sum": 1480.7429371919998,
+        "mean": 6.8871764520558125
+      },
+      "prompt_sha256": "184cd2a86fa2bb93db34d960a8a55b982c627a88a23d49839fdda981936f91f1"
     }
   },
   "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"

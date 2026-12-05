@@ -1,6 +1,6 @@
 {
   "run": "run2_llmrank",
-  "status": "val_verified",
+  "status": "complete",
   "stages": {
     "llmrank_val": {
       "answers": 199,
@@ -24,6 +24,30 @@
         "median": 6.729439920000004,
         "sum": 1354.6972742960006,
         "mean": 6.807523991437188
+      }
+    },
+    "llmrank_dev": {
+      "answers": 215,
+      "valid": 132,
+      "strict_without_repair": 119,
+      "fallback": 83,
+      "repaired": 13,
+      "prompt_file_sha256": "184cd2a86fa2bb93db34d960a8a55b982c627a88a23d49839fdda981936f91f1",
+      "raw_sha256": "836829396b4e4697ce3e0152444b46fe97c3437617fbff70a4f72d4d684020a9",
+      "input_tokens": {
+        "median": 3765,
+        "sum": 862530,
+        "mean": 4011.767441860465
+      },
+      "output_tokens": {
+        "median": 143,
+        "sum": 30800,
+        "mean": 143.25581395348837
+      },
+      "seconds": {
+        "median": 6.928947663999679,
+        "sum": 1480.7429371919998,
+        "mean": 6.8871764520558125
       }
     }
   },
@@ -51,5 +75,5 @@
       }
     }
   ],
-  "colab_zip_sha256": "6de74d35b62695f925bde01dfabfef9c1fe7d8af22941ea9dd564d3e3c2d5491"
+  "colab_zip_sha256": "3cfad4eff9ae57a8d83c2c7ae885c2b7761340f408e78a7b814ee925dd9840fa"
 }
