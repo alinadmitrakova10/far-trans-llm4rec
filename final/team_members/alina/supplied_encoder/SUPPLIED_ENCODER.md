@@ -44,10 +44,10 @@
 
 Повторили проверку июньского примера на реальных записанных ответах Qwen3-1.7B. Обе версии дали одинаковые промпты, рекомендации и метрики для 100 клиентов. Все записанные ответы прошли формальную проверку длины. [Проверка](teaching_fp16_replay.json).
 
-Team 5 валидатор подтвердил по 20 000 строк на метод в каждом окне. Полные CSV лежат в ZIP в среде Colab. Подробности о файле и контрольная сумма сохранены в [манифесте](colab_archive.json).
+Team 5 валидатор подтвердил по 20 000 строк на метод в каждом окне. После скачивания сверили SHA-256 архива и пересчитали nDCG@10 для каждого клиента, средние оценки и парные интервалы. Контрольная сумма архива сохранена в [манифесте](colab_archive.json).
 
-- VAL: [метрики](results/val/summary.json), [валидация](results/val/validation.json).
-- DEV: [метрики](results/dev/summary.json), [валидация](results/dev/validation.json).
+- VAL: [рекомендации](results/val/predictions.csv), [оценки по клиентам](results/val/per_user.csv), [метрики](results/val/summary.json), [валидация](results/val/validation.json).
+- DEV: [рекомендации](results/dev/predictions.csv), [оценки по клиентам](results/dev/per_user.csv), [метрики](results/dev/summary.json), [валидация](results/dev/validation.json).
 
 ## Вывод
 
