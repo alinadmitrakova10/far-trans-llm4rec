@@ -1,0 +1,303 @@
+{
+  "users": 2000,
+  "nonempty_truth_users": 310,
+  "empty_truth_users": 1690,
+  "ndcg_at_10": 0.08524755900761898,
+  "ndcg_at_10_nonempty": 0.5499842516620579,
+  "segment": {
+    "control": {
+      "users": 215,
+      "buyers": 125,
+      "all": 0.27587881537883724,
+      "nonempty": 0.4745115624516001
+    },
+    "lambdamart": {
+      "users": 215,
+      "buyers": 125,
+      "all": 0.2704748056197967,
+      "nonempty": 0.46521666566605024
+    },
+    "paired": {
+      "all": {
+        "delta": -0.005404009759040576,
+        "ci": [
+          -0.01966040964356131,
+          0.009082773827398359
+        ]
+      },
+      "nonempty": {
+        "delta": -0.009294896785549789,
+        "ci": [
+          -0.031725405030954626,
+          0.014319787441916289
+        ]
+      },
+      "better": 35,
+      "worse": 52,
+      "tied": 38
+    }
+  },
+  "full": {
+    "team": {
+      "users": 2000,
+      "buyers": 310,
+      "all": 0.08582849005671582,
+      "nonempty": 0.5537321939142956
+    },
+    "v3": {
+      "users": 2000,
+      "buyers": 310,
+      "all": 0.08524755900761898,
+      "nonempty": 0.5499842516620579
+    },
+    "paired": {
+      "all": {
+        "delta": -0.0005809310490968618,
+        "ci": [
+          -0.00214509668271444,
+          0.0008609542458623316
+        ]
+      },
+      "nonempty": {
+        "delta": -0.003747942252237818,
+        "ci": [
+          -0.01330736530327503,
+          0.005624053388195226
+        ]
+      },
+      "better": 35,
+      "worse": 52,
+      "tied": 223
+    }
+  },
+  "failure": {
+    "user_id": "C4FE5DAD2829EA9264DB",
+    "control": 1.0,
+    "lambdamart": 0.5,
+    "delta": -0.5,
+    "bought_outside_pool": [],
+    "pool": [
+      {
+        "isin": "GRS003003035",
+        "name": "NATIONAL BANK OF GREECE",
+        "source": "own",
+        "initial_rank": 1,
+        "lmart_rank": 3,
+        "bought": true,
+        "comparisons": [
+          {
+            "isin": "GRS014003032",
+            "negative_score_contributions": [
+              {
+                "feature": "candidate_history_recency_cosine",
+                "delta": -1.0041560469227757,
+                "candidate_value": 0.07649692093763875,
+                "comparison_value": 0.9775524933527721
+              },
+              {
+                "feature": "candidate_name:financial",
+                "delta": -0.5812538281255739,
+                "candidate_value": 0.0,
+                "comparison_value": 0.4423660313373287
+              },
+              {
+                "feature": "n:last_buy_age_days",
+                "delta": -0.19173103608306316,
+                "candidate_value": 49.0,
+                "comparison_value": 3.0
+              }
+            ]
+          },
+          {
+            "isin": "GRS015003007",
+            "negative_score_contributions": [
+              {
+                "feature": "candidate_history_recency_cosine",
+                "delta": -0.3970764221764046,
+                "candidate_value": 0.07649692093763875,
+                "comparison_value": 0.2511768850121636
+              },
+              {
+                "feature": "candidate_name:holdings",
+                "delta": -0.18802934984867686,
+                "candidate_value": 0.0,
+                "comparison_value": 0.27447355722990197
+              },
+              {
+                "feature": "candidate_name:holdings s",
+                "delta": -0.14431893761419842,
+                "candidate_value": 0.0,
+                "comparison_value": 0.29234762092844246
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "isin": "GRS014003032",
+        "name": "PIRAEUS FINANCIAL HOLDINGS S.A.",
+        "source": "own",
+        "initial_rank": 2,
+        "lmart_rank": 1,
+        "bought": false
+      },
+      {
+        "isin": "GRS434003000",
+        "name": "PPC SA",
+        "source": "own",
+        "initial_rank": 3,
+        "lmart_rank": 4,
+        "bought": false
+      },
+      {
+        "isin": "GRS213213002",
+        "name": "AVAX S.A. (CR)",
+        "source": "own",
+        "initial_rank": 4,
+        "lmart_rank": 6,
+        "bought": false
+      },
+      {
+        "isin": "GRS314003005",
+        "name": "MARFIN INVESTEMENT GROUP S.A.",
+        "source": "own",
+        "initial_rank": 5,
+        "lmart_rank": 7,
+        "bought": false
+      },
+      {
+        "isin": "GRS015003007",
+        "name": "ALPHA SERVICES AND HOLDINGS S.A.",
+        "source": "own",
+        "initial_rank": 6,
+        "lmart_rank": 2,
+        "bought": false
+      },
+      {
+        "isin": "GRF000037009",
+        "name": "DHLOS BLUE CHIPS",
+        "source": "own",
+        "initial_rank": 7,
+        "lmart_rank": 9,
+        "bought": false
+      },
+      {
+        "isin": "GRS518003009",
+        "name": "HOLDING COMPANY ADMIE IPTO S.A.",
+        "source": "own",
+        "initial_rank": 8,
+        "lmart_rank": 5,
+        "bought": false
+      },
+      {
+        "isin": "GRS472003011",
+        "name": "PROFILE SYSTEMS AND SOFTWARE S.A. (CR)",
+        "source": "own",
+        "initial_rank": 9,
+        "lmart_rank": 8,
+        "bought": false
+      },
+      {
+        "isin": "GRF000023009",
+        "name": "DHLOS EISODHMATOS OMOLOGIAKO ESOTERIKOY",
+        "source": "own",
+        "initial_rank": 10,
+        "lmart_rank": 13,
+        "bought": false
+      },
+      {
+        "isin": "GRS393503008",
+        "name": "MYTILINAIOS SA",
+        "source": "ppr",
+        "initial_rank": 11,
+        "lmart_rank": 17,
+        "bought": false
+      },
+      {
+        "isin": "GRS419003009",
+        "name": "OPAP SA",
+        "source": "ppr",
+        "initial_rank": 12,
+        "lmart_rank": 16,
+        "bought": false
+      },
+      {
+        "isin": "GRS191213008",
+        "name": "ELLAKTOR S.A. (CR)",
+        "source": "ppr",
+        "initial_rank": 13,
+        "lmart_rank": 10,
+        "bought": false
+      },
+      {
+        "isin": "GRS426003000",
+        "name": "MOTOR OIL REFINERIES SA",
+        "source": "ppr",
+        "initial_rank": 14,
+        "lmart_rank": 19,
+        "bought": false
+      },
+      {
+        "isin": "GRS298343005",
+        "name": "HELLENiQ ENERGY HOLDINGS S.A.",
+        "source": "ppr",
+        "initial_rank": 15,
+        "lmart_rank": 11,
+        "bought": false
+      },
+      {
+        "isin": "GRS260333000",
+        "name": "HELLENIC TELECOM ORGANIZATION SA",
+        "source": "ppr",
+        "initial_rank": 16,
+        "lmart_rank": 12,
+        "bought": false
+      },
+      {
+        "isin": "GRS001003037",
+        "name": "ATTICA BANK S.A",
+        "source": "ppr",
+        "initial_rank": 17,
+        "lmart_rank": 15,
+        "bought": false
+      },
+      {
+        "isin": "GRS343313003",
+        "name": "INTRALOT SA",
+        "source": "ppr",
+        "initial_rank": 18,
+        "lmart_rank": 20,
+        "bought": false
+      },
+      {
+        "isin": "GRS245213004",
+        "name": "LAMDA DEVELOPMENT S.A. (CR)",
+        "source": "ppr",
+        "initial_rank": 19,
+        "lmart_rank": 14,
+        "bought": false
+      },
+      {
+        "isin": "GRS395363005",
+        "name": "HELLENIC EXCHANGES-ATHENS STOCK EXCHANGE S.A",
+        "source": "ppr",
+        "initial_rank": 20,
+        "lmart_rank": 18,
+        "bought": false
+      }
+    ]
+  },
+  "timing": {
+    "past_snapshot_s": 7.62443169998005,
+    "features_s": 3.7959855999797583,
+    "predict_s": 0.01773970015347004,
+    "rank_s": 0.0031622000969946384,
+    "threads": 4
+  },
+  "prediction_validation": {
+    "method": "repeat_ppr_cap10_lmart10",
+    "status": "passed",
+    "users": 2000,
+    "rows": 20000
+  }
+}
