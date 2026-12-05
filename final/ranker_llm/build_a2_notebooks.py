@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
 A1_SHA = "6247abff01e7843d8a7c5ac6b56642bc08997d238ad1ee8485894fbd799a6d69"
-SOURCE = """+from pathlib import Path
+SOURCE = """from pathlib import Path
 import hashlib, json, shutil, sys
 from zipfile import ZipFile
 
@@ -64,7 +64,7 @@ output.mkdir(exist_ok=True)
                             if name.startswith("prompts/")},
 }, indent=2))
 """
-EXECUTE = """+import subprocess
+EXECUTE = """import subprocess
 import torch
 
 if not torch.cuda.is_available() or "T4" not in torch.cuda.get_device_name():
@@ -98,9 +98,11 @@ def build():
     for run in ("run1_qwen", "run2_llmrank"):
         setup = f"RUN = {run!r}\nZIP_SHA = {A1_SHA!r}\nMANIFEST_SHA = {manifest_sha!r}\n"
         install_runtime = f"(bundle / 'code/kaggle_a2.py').write_text({runtime!r}, encoding='utf-8')\n"
+        sources = (setup + SOURCE, install_runtime + EXECUTE)
+        for index, source in enumerate(sources, start=1):
+            compile(source, f"{run}:cell{index}", "exec")
         cells = [{"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
-                  "source": s.splitlines(keepends=True)}
-                 for s in (setup + SOURCE, install_runtime + EXECUTE)]
+                  "source": source.splitlines(keepends=True)} for source in sources]
         notebook = {"nbformat": 4, "nbformat_minor": 4, "cells": cells,
                     "metadata": {"accelerator": "GPU", "kaggle": {"accelerator": "gpu", "isInternetEnabled": True},
                                  "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}}}
