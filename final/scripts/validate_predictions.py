@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -65,13 +66,32 @@ def validate(path, users, eligible, expected_method=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("window", choices=("val", "dev"))
+    parser.add_argument("window", choices=("val", "dev", "external"))
     parser.add_argument("predictions", type=Path)
     parser.add_argument("--method")
+    parser.add_argument("--protocol", type=Path)
+    parser.add_argument("--users", type=Path)
+    parser.add_argument("--data-dir", type=Path)
     args = parser.parse_args()
     try:
-        print(json.dumps(validate(args.predictions, *window_reference(args.window), args.method)))
-    except ValueError as error:
+        if args.window == "external":
+            if not (args.protocol and args.users and args.data_dir):
+                raise ValueError("external requires --protocol, --users and --data-dir")
+            sys.path.insert(0, str(PROJECT / "submission"))
+            from submission_protocol import check_sources, load_lock, load_starter, pre_cutoff_data, read_protocol
+
+            protocol, users = read_protocol(args.protocol, args.users)
+            check_sources(args.data_dir, protocol.source_hashes)
+            config, _ = load_lock()
+            starter = load_starter(config["starter_lf_sha256"])
+            assets, _, _, _, _ = pre_cutoff_data(starter, args.data_dir, protocol)
+            reference = users, set(assets)
+        else:
+            if args.protocol or args.users or args.data_dir:
+                raise ValueError("Use external to supply a protocol, user list and data directory")
+            reference = window_reference(args.window)
+        print(json.dumps(validate(args.predictions, *reference, args.method)))
+    except (OSError, ValueError, OverflowError) as error:
         parser.exit(1, f"{error}\n")
 
 

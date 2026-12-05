@@ -10,16 +10,15 @@ import repeat_pop
 CAP_METHODS = ("repeat_ppr_cap", "repeat_pop_cap")
 
 
-def evaluate(method, params, data, truth):
-    cap = params["cap"]
-    start = perf_counter()
+def fit_rankings(method, params, data):
     repeat_candidates = repeat_pop.fit(data, params)
     base_recommend = ppr.fit(data, params["base"]) if method == "repeat_ppr_cap" else None
-    fit_seconds = perf_counter() - start
+    return repeat_candidates, base_recommend
 
-    start = perf_counter()
+
+def recommend_rankings(data, cap, repeat_candidates, base_recommend):
     candidates = base_recommend() if base_recommend else repeat(())
-    rankings, additions = [], 0
+    rankings, additions = [], []
     for own, base in zip(repeat_candidates(), candidates):
         seen = set(own)
         prefix = own[:cap]
@@ -31,11 +30,22 @@ def evaluate(method, params, data, truth):
         fills = list(islice((isin for isin in data.popularity if isin not in seen), needed))
         if len(fills) != needed:
             raise ValueError("Insufficient eligible ISINs under the repeat cap")
-        additions += len(fills)
+        additions.append(len(fills))
         rankings.append([data.assets[ix] for ix in prefix + selected + fills])
-    recommend_seconds = perf_counter() - start
     if len(rankings) != len(data.users):
-        raise ValueError(f"{method}: recommendation coverage differs from the frozen users")
+        raise ValueError("Recommendation coverage differs from the input users")
+    return rankings, additions
+
+
+def evaluate(method, params, data, truth):
+    cap = params["cap"]
+    start = perf_counter()
+    fitted = fit_rankings(method, params, data)
+    fit_seconds = perf_counter() - start
+
+    start = perf_counter()
+    rankings, additions = recommend_rankings(data, cap, *fitted)
+    recommend_seconds = perf_counter() - start
 
     records = []
     for uid, ranked in zip(data.users, rankings, strict=True):
@@ -49,7 +59,7 @@ def evaluate(method, params, data, truth):
     result = {
         "params": params, **data.starter.aggregate(records),
         "fit_seconds": fit_seconds, "recommend_seconds": recommend_seconds,
-        "popularity_additions": additions,
+        "popularity_additions": sum(additions),
     }
     print(f"{method} cap={cap} all={result['ndcg_at_10']:.9f} "
           f"fit={fit_seconds:.4f}s recommend={recommend_seconds:.4f}s", flush=True)

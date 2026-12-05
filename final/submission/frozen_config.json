@@ -1,0 +1,16 @@
+{
+  "method_name": "repeat_ppr_cap10",
+  "selection_commit": "259a20b4a5869f130d5d33d5a8063282abd0aa51",
+  "selection_url": "https://github.com/alinadmitrakova10/far-trans-llm4rec/blob/259a20b4a5869f130d5d33d5a8063282abd0aa51/final/results/TEAM_DECISION_V2.md",
+  "parameters": {
+    "cap": 10,
+    "half_life_days": 45,
+    "base": {
+      "restart": 0.4,
+      "iterations": 6
+    }
+  },
+  "popularity_fallback": "distinct_pre_cutoff_buyers",
+  "native_threads": 1,
+  "starter_lf_sha256": "c543ff1278cc232bdc815786f56086cb27d15a0b10c7a0335b011554c55eac2a"
+}
