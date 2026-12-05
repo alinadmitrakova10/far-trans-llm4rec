@@ -33,9 +33,25 @@ python -B final/scripts/run_stage5.py dev --data-dir $data
 
 ### Численная среда и сверка файлов
 
-`final/requirements.txt` закрепляет проверенные в аудите NumPy 2.3.5, SciPy 1.16.3, threadpoolctl **3.8.0** и implicit 0.7.3. Версии пакетов не определяют сборку BLAS. На macOS 11 arm64 колесо NumPy 2.3.5 с OpenBLAS изменило Top‑10 PPR у 1 997 пользователей каждого окна относительно колеса macOS 14+ arm64 с Accelerate. Windows-прогоны сдачи использовали Windows 10 (19045) AMD64, CPython 3.13.9, NumPy/SciPy из Anaconda, Intel MKL 2025.0 и Intel OpenMP. Первичные замеры выполнены с threadpoolctl 3.5.0, без implicit. Повторная сверка на той же сборке MKL прошла с threadpoolctl 3.8.0 и установленным implicit 0.7.3. [Снимок среды](submission/reference_environment.json) · [Аудит BLAS](team_members/uliana/audit/evidence/environment_checks.json)
+`final/requirements.txt` закрепляет проверенные в аудите NumPy 2.3.5, SciPy 1.16.3, threadpoolctl **3.8.0** и implicit 0.7.3. Закреплённые версии пакетов не фиксируют сборку BLAS. Сборки одной версии NumPy могут использовать OpenBLAS, Intel MKL или Apple Accelerate. Все 20 000 строк командной DEV-выдачи с PageRank-добивкой совпали на Intel MKL (холостые прогоны Windows) и Apple Accelerate (повторный аудит Ульяны на macOS). Сборка NumPy 2.3.5 с OpenBLAS для macOS 11 arm64 дала другой Top‑10 PPR у 1 997 пользователей каждого окна по сравнению со сборкой с Accelerate для macOS 14+ arm64. [Аудит BLAS](team_members/uliana/audit/evidence/environment_checks.json) · [Повторная проверка](team_members/uliana/audit/README_RECHECK.md)
 
-[REFERENCE_METRICS.json](results/REFERENCE_METRICS.json) хранит nDCG@10 all/nonempty с полной точностью и SHA‑256 заявленных CSV. Для сохранённых CSV хеш относится к байтам Git. Для каждого бейзлайна отфильтруйте из общего CSV строки его `method`, сохранив заголовок и порядок строк, затем запишите UTF‑8 с LF. DEV-хеши совпали с независимым аудитом, VAL-хеши получены прогоном в отдельном worktree.
+Референсная среда сдачи — Windows 10 (19045) AMD64, CPython 3.13.9, NumPy/SciPy из Anaconda, Intel MKL 2025.0 и Intel OpenMP. Первичные замеры выполнены с threadpoolctl 3.5.0, без implicit. Повторная сверка на той же сборке MKL прошла с threadpoolctl 3.8.0 и implicit 0.7.3. Предупреждение о другой BLAS не прерывает запуск. На Mac с Accelerate оно сработало при полном совпадении DEV. Для проверки прогоните валидатор и сравните SHA‑256 соответствующего файла с таблицей ниже. [Снимок среды](submission/reference_environment.json)
+
+[REFERENCE_METRICS.json](results/REFERENCE_METRICS.json) хранит полные nDCG@10 и SHA‑256. Для остальных опубликованных CSV хеш относится к байтам Git. Для бейзлайнов экспортируйте строки каждого метода в отдельный UTF‑8 CSV с LF, сохранив заголовок и порядок. DEV-хеши совпали с независимым аудитом.
+
+| Файл | Окно | `method` | Как хешировать | SHA‑256 |
+| --- | --- | --- | --- | --- |
+| `final/outputs/dev/repeat_ppr_cap/predictions.csv` | DEV | `repeat_ppr_cap` | После замены CRLF → LF | `24e14ca7c4d5a71da360718f580a4e283fe8cab6c406dd1409b29a1a64604457` |
+| `final/outputs/val/repeat_ppr_cap/predictions.csv` | VAL | `repeat_ppr_cap` | После замены CRLF → LF | `21585da1fe616647a41637947359d774d6ce9ccd51f1fd37cafb7198748c9530` |
+| Файл от `make_predictions.py` | DEV | `repeat_ppr_cap10` | Исходные байты LF | `bfe65103c332d79d2a30e344a65b83d4a4c880388edb70ae68a88bf1f5088ad8` |
+| Файл от `make_predictions.py` | VAL | `repeat_ppr_cap10` | Исходные байты LF | `022d000725480e878d671cccce022d65eac3e9863bd5fabbc705d984ec7c9350` |
+
+```sh
+python -c "import hashlib,sys; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes().replace(b'\r\n',b'\n')).hexdigest())" final/outputs/dev/repeat_ppr_cap/predictions.csv
+python -c "import hashlib,sys; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest())" local-run/predictions.csv
+```
+
+Хеши двух файлов различаются из-за значения `method`. Для прямой сверки между ними сравните последовательности `user_id,rank,ISIN`, сохранив исходный порядок строк. Команды хеширования читают файлы без записи.
 
 ### Конвейер сдачи и внешний валидатор
 

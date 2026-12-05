@@ -32,7 +32,25 @@ No persistent application cache is used. Graph operators and intermediate data s
 
 The original dry runs used Windows 10 build 19045 (AMD64), Python 3.13.9, Anaconda NumPy 2.3.5 and SciPy 1.16.3, Intel MKL 2025.0 with Intel OpenMP, and threadpoolctl 3.5.0. The Anaconda builds were `numpy-2.3.5-py313h050da96_0`, `numpy-base-2.3.5-py313h1e017a8_0` and `scipy-1.16.3-py313hbd6d557_0`. The original submission environment did not include implicit. A second pass on the same numeric stack verified row parity with the audited threadpoolctl 3.8.0 and implicit 0.7.3 installed. Implicit is used for the classical ALS experiment. The submission ranker itself has no implicit dependency. [Recorded environment](reference_environment.json) · [Audited evaluation requirements](../requirements.txt)
 
-Package versions alone allow different BLAS builds. In the independent audit, the OpenBLAS NumPy 2.3.5 wheel for macOS 11 arm64 changed PPR Top‑10 for 1,997 users in each window compared with the macOS 14+ arm64 Accelerate wheel. Python 3.11.15 changed 249 DEV CBF positions across 51 users despite an identical protocol hash. Check output rows separately. The pipeline records NumPy/SciPy build information and detected thread pools in `run_meta.json` and warns on stderr if its BLAS fingerprint differs. [Audit](../team_members/uliana/audit/AUDIT.md) · [Full-precision metrics and CSV hashes](../results/REFERENCE_METRICS.json)
+Package version pins do not pin the BLAS build. Builds of the same NumPy version can use OpenBLAS, Intel MKL, or Apple Accelerate. The team ranker uses PageRank to fill the remaining slots. All 20,000 DEV recommendation rows matched between the Windows Intel MKL dry run and Uliana’s macOS Apple Accelerate recheck. In the independent audit, the OpenBLAS NumPy 2.3.5 wheel for macOS 11 arm64 changed PPR Top‑10 for 1,997 users in each window compared with the macOS 14+ arm64 Accelerate wheel. Python 3.11.15 changed 249 DEV CBF positions across 51 users despite an identical protocol hash. [Audit](../team_members/uliana/audit/AUDIT.md) · [Recheck](../team_members/uliana/audit/README_RECHECK.md)
+
+The pipeline records NumPy/SciPy build information and detected thread pools in `run_meta.json`. A different BLAS fingerprint produces a warning and the run continues. Accelerate triggered the warning even though its DEV output matched. Run the external validator and check the SHA‑256 for the matching file type and window.
+
+### Verify the CSV against the reference
+
+| File | Window | `method` | Hash input | SHA‑256 |
+| --- | --- | --- | --- | --- |
+| `final/outputs/dev/repeat_ppr_cap/predictions.csv` | DEV | `repeat_ppr_cap` | Convert CRLF to LF before hashing | `24e14ca7c4d5a71da360718f580a4e283fe8cab6c406dd1409b29a1a64604457` |
+| `final/outputs/val/repeat_ppr_cap/predictions.csv` | VAL | `repeat_ppr_cap` | Convert CRLF to LF before hashing | `21585da1fe616647a41637947359d774d6ce9ccd51f1fd37cafb7198748c9530` |
+| `predictions.csv` from `make_predictions.py` | DEV | `repeat_ppr_cap10` | Exact LF bytes as written | `bfe65103c332d79d2a30e344a65b83d4a4c880388edb70ae68a88bf1f5088ad8` |
+| `predictions.csv` from `make_predictions.py` | VAL | `repeat_ppr_cap10` | Exact LF bytes as written | `022d000725480e878d671cccce022d65eac3e9863bd5fabbc705d984ec7c9350` |
+
+```sh
+python -c "import hashlib,sys; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes().replace(b'\r\n',b'\n')).hexdigest())" final/outputs/dev/repeat_ppr_cap/predictions.csv
+python -c "import hashlib,sys; from pathlib import Path; print(hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest())" final/submission/release/predictions.csv
+```
+
+Use the submitted file’s exact digest to check it against `run_meta.json`. The stage-five and submission files use different method labels. To compare their recommendations directly, compare `user_id,rank,ISIN` in the original row order. [Full-precision metrics and CSV hashes](../results/REFERENCE_METRICS.json)
 
 ## Official evaluator
 

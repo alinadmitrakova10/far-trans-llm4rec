@@ -1,7 +1,18 @@
 {
-  "prediction_hash_policy": "Published CSVs are hashed as Git blob bytes. Baseline hashes are for separate UTF-8 LF CSVs, with the original header and row order preserved from the combined starter CSV.",
+  "prediction_hash_policy": "Unless specified otherwise, published CSVs are hashed as Git blob bytes. Baseline hashes are for separate UTF-8 LF CSVs, with the original header and row order preserved from the combined starter CSV.",
   "baseline_dev_hash_source": "final/team_members/uliana/audit/evidence/dev.json",
   "baseline_val_hash_source": "Python 3.13.9 Windows reproduction with the bundled starter and pinned dataset",
+  "submission_predictions": {
+    "generator": "final/submission/make_predictions.py",
+    "method": "repeat_ppr_cap10",
+    "predictions_sha256_normalization": "None. Hash the exact LF bytes written by the generator, including the header and method column.",
+    "dev": {
+      "predictions_sha256": "bfe65103c332d79d2a30e344a65b83d4a4c880388edb70ae68a88bf1f5088ad8"
+    },
+    "val": {
+      "predictions_sha256": "022d000725480e878d671cccce022d65eac3e9863bd5fabbc705d984ec7c9350"
+    }
+  },
   "val": {
     "cbf": {
       "ndcg_at_10": 0.07294938985412452,
@@ -92,6 +103,8 @@
       "ndcg_at_10_nonempty": 0.5539179006476015,
       "metrics_source": "final/outputs/val/repeat_ppr_cap/metrics.json",
       "predictions": "final/outputs/val/repeat_ppr_cap/predictions.csv",
+      "method": "repeat_ppr_cap",
+      "predictions_sha256_normalization": "Convert CRLF to LF before hashing, keeping the header, method column and row order.",
       "predictions_sha256": "21585da1fe616647a41637947359d774d6ce9ccd51f1fd37cafb7198748c9530"
     },
     "repeat_ppr_cap10_lmart10": {
@@ -303,6 +316,8 @@
       "ndcg_at_10_nonempty": 0.5537321939142957,
       "metrics_source": "final/outputs/dev/repeat_ppr_cap/metrics.json",
       "predictions": "final/outputs/dev/repeat_ppr_cap/predictions.csv",
+      "method": "repeat_ppr_cap",
+      "predictions_sha256_normalization": "Convert CRLF to LF before hashing, keeping the header, method column and row order.",
       "predictions_sha256": "24e14ca7c4d5a71da360718f580a4e283fe8cab6c406dd1409b29a1a64604457"
     },
     "repeat_ppr_cap10_lmart10": {
