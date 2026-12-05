@@ -99,7 +99,7 @@ def read_protocol(path, users_path):
                 matched.append(window)
         if len(matched) != 1:
             raise ValueError("users.txt SHA-256 must match exactly one declared team window")
-        settings = {**matched[0], **rules}
+        settings = {**matched[0], **{key: rules[key] for key in ("cohort", "k", "repeat_allowed")}}
         hashes_key = "source_csv_sha256"
     else:
         require_fields(payload, required={"cutoff", "horizon_days", "cohort", "repeat_allowed", "k"},
