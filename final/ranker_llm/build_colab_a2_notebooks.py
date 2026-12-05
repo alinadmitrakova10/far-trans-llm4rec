@@ -47,45 +47,6 @@ print(f"A1 ZIP and all members verified. Journals: {output}")
 """
 
 
-GATE = """def before_stage(stage):
-    if stage != "llmrank_dev":
-        return None
-
-    from gpu_runtime import decode
-    from stage3_runtime import read_jsonl
-
-    run1 = project / "run1_qwen"
-    details = manifest["stages"]["val"]
-    prompts = read_jsonl(bundle / details["path"])
-    raw = run1 / "val/raw_generations.jsonl"
-    snapshot = raw.read_bytes() if raw.exists() else b""
-    # RUN-1 can be appending while this notebook reads its Drive journal.
-    rows = [json.loads(line) for line in snapshot.split(b"\\n")[:-1]]
-    if len(rows) < details["calls"]:
-        print("RUN-2 VAL saved. DEV is waiting for the complete Qwen VAL journal.", flush=True)
-        return "awaiting_qwen_val"
-    identity = json.loads((run1 / "identity.json").read_bytes())
-    if identity != {"run": "run1_qwen", "bundle_manifest_sha256": MANIFEST_SHA,
-                    "model_revision": manifest["generation"]["revision"]}:
-        raise ValueError("RUN-1 identity differs from frozen A1")
-    if len(rows) != len(prompts):
-        raise ValueError("Unexpected number of Qwen VAL responses")
-    invalid = 0
-    for row, prompt in zip(rows, prompts, strict=True):
-        if (any(row[key] != prompt[key] for key in ("id", "user_id", "prompt_sha256"))
-                or row["max_new_tokens"] != details["max_new_tokens"]):
-            raise ValueError("Qwen VAL journal does not match the frozen cohort")
-        invalid += decode("val", prompt, row["text"])["invalid"]
-    if invalid * 10 > len(rows):
-        print(f"Qwen VAL: {invalid}/{len(rows)} invalid. RUN-2 DEV is blocked.", flush=True)
-        return "stopped_qwen_val_invalid_rate"
-    print(f"Qwen VAL: {invalid}/{len(rows)} invalid. RUN-2 DEV can start.", flush=True)
-    return None
-
-
-"""
-
-
 LOG = """from contextlib import redirect_stderr, redirect_stdout
 
 
@@ -136,20 +97,16 @@ def build():
     )
     for run, detail in (
         ("run1_qwen", "Qwen выполняет VAL, затем DEV и ablation при доле невалидных на VAL ≤ 10%."),
-        ("run2_llmrank", "LLMRank VAL можно запустить сразу. DEV начнётся после проверки полного "
-                        "Qwen VAL. Если Qwen VAL ещё идёт, повторно запустите вторую ячейку "
-                        "после его завершения. Используйте тот же Drive для обоих ноутбуков."),
+        ("run2_llmrank", "LLMRank выполняет VAL и DEV независимо от статуса Qwen."),
     ):
         settings = f"RUN = {run!r}\nZIP_SHA = {A1_SHA!r}\nMANIFEST_SHA = {manifest_sha!r}\n"
         install = f"(bundle / 'code/kaggle_a2.py').write_text({runtime!r}, encoding='utf-8')\n"
-        call = existing_call if run == "run1_qwen" else (
-            "run_a2(bundle, weights, output, RUN, before_stage=before_stage)")
         logged_call = (
             'with (output / "run.log").open("a", encoding="utf-8", buffering=1) as log:\n'
             '    with redirect_stdout(Tee(sys.stdout, log)), redirect_stderr(Tee(sys.stderr, log)):\n'
-            f'        {call}'
+            f'        {existing_call}'
         )
-        execute = LOG + (GATE if run == "run2_llmrank" else "") + EXECUTE.replace(existing_call, logged_call)
+        execute = LOG + EXECUTE.replace(existing_call, logged_call)
         cells = [{"cell_type": "markdown", "metadata": {},
                   "source": instructions.format(run=run, detail=detail).splitlines(keepends=True)}]
         for source in (settings + SETUP, install + execute, EXPORT):
