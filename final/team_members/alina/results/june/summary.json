@@ -1,0 +1,91 @@
+{
+  "stage": "june",
+  "cutoff": "2021-06-01",
+  "identity": {
+    "team_members/alina/grid.json": "650e3d1a3869604abf450eed47c6fe7744a3ac359bb508db532f2bdcf35a6225",
+    "DEV_PROTOCOL.json": "86eddaf08ba934d92f670ffc491cc979943784a4d21b45ae1c15891e11b36e85",
+    "team_members/alina/run_encoder.py": "a9c6c324c379ae661f981dbf5b7ddf4bf1c58915f6414c5d29e97b9e22795cab",
+    "vendor/hw9/alina/hw8/src/scorer.py": "7a1f37492a7b9fc346052b0c6b8ca3bd2b6832a8ef28e9650d05336fd6326214",
+    "vendor/hw9/alina/hw8/src/qwen.py": "0007bfbcf29d0294046872b10642b0cdb324b3524deb47dea3f62e50aa3e1770",
+    "vendor/hw9/alina/hw8/src/profiles.py": "ba04fa20657afebf74dc0ddc7d385f4b1f676c36adc6d8c6a877ae5f14a8f141",
+    "vendor/hw9/alina/hw9/run.py": "0ac633a2443034e000d79a34b69227e0a4c19b805776e9f29e3bd610c9c16cf6"
+  },
+  "n_neighbors": 10404,
+  "eligible_assets": 767,
+  "shared_preparation_seconds": 22.051964108999996,
+  "methods": {
+    "tfidf_knn": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.04496771682946821,
+      "ndcg_at_10_nonempty": 0.40879742572243827,
+      "recommend_seconds": 0.407031217000025,
+      "fallback_users": 0,
+      "invalid_embeddings": 0,
+      "fit_seconds": 0.9188029680000227,
+      "embedding_seconds": null,
+      "dimensions": 760,
+      "device": "cpu",
+      "validation": {
+        "method": "tfidf_knn",
+        "status": "passed",
+        "users": 100,
+        "rows": 1000
+      }
+    },
+    "qwen_knn": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.04139595854488241,
+      "ndcg_at_10_nonempty": 0.37632689586256735,
+      "recommend_seconds": 0.4377019769999606,
+      "fallback_users": 0,
+      "invalid_embeddings": 0,
+      "fit_seconds": 276.36410263,
+      "embedding_seconds": 259.939564898,
+      "mode": "fresh inference",
+      "device": "cuda",
+      "metadata": {
+        "model_id": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "frozen": true,
+        "embedding_dimension": 1024,
+        "seed": 42,
+        "deterministic_algorithms": true,
+        "tf32": false,
+        "pooling": "last non-padding token; left padding",
+        "normalization": "L2 float32",
+        "precision": "torch.float16",
+        "device": "cuda",
+        "batch_size": 8,
+        "attention": "eager",
+        "max_tokens": 512,
+        "unique_profiles": 4739,
+        "inference_seconds": 259.939564898,
+        "model_load_seconds": 10.136252783000003,
+        "inference_scope": "tokenization + forward + pooling + normalization + CPU transfer; unique profiles",
+        "python": "3.13.16",
+        "libraries": {
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.0",
+          "tokenizers": "0.23.3",
+          "numpy": "2.4.6",
+          "huggingface-hub": "1.33.0",
+          "safetensors": "0.8.0"
+        },
+        "hardware": "Tesla T4",
+        "peak_cuda_bytes": 2052224000,
+        "failed_profiles": 0
+      },
+      "validation": {
+        "method": "qwen_knn",
+        "status": "passed",
+        "users": 100,
+        "rows": 1000
+      }
+    }
+  },
+  "june_gate": "passed"
+}
