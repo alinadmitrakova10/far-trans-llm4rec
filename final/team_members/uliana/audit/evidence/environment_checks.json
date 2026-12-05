@@ -1,0 +1,27 @@
+{
+  "cbf_dev_python_3_11_15_minus_3_13_9": {
+    "method": "cbf",
+    "prediction_positions_changed": 249,
+    "users_with_changes": 51,
+    "delta": {
+      "ndcg_at_10": 9.395137975529155e-06,
+      "ndcg_at_10_nonempty": 6.06137933905071e-05
+    },
+    "combined_predictions_sha256_3_11_15": "83ea1f834bd17e0927e4806e03a33170620f8d13b43a8f93c61d5b9d8dbd186d",
+    "combined_predictions_sha256_3_13_9": "6c38376d7fae4926653931e90cd4b772fd03b186e77bdc6bb33bb5c8b653b5f6"
+  },
+  "ppr_depth_20_different_numpy_wheels_same_version_2_3_5": {
+    "val": {
+      "changed_ppr_top10_users_openblas": 1997,
+      "new_hits_openblas": 114,
+      "new_hits_accelerate": 167,
+      "new_pairs": 405
+    },
+    "dev": {
+      "changed_ppr_top10_users_openblas": 1997,
+      "new_hits_openblas": 46,
+      "new_hits_accelerate": 58,
+      "new_pairs": 243
+    }
+  }
+}

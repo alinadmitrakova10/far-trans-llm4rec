@@ -1,0 +1,142 @@
+{
+  "protocol": "dev",
+  "python": "3.13.9",
+  "system": "macOS-26.2-arm64-arm-64bit-Mach-O",
+  "base_predictions_sha256": "6c38376d7fae4926653931e90cd4b772fd03b186e77bdc6bb33bb5c8b653b5f6",
+  "measurements": {
+    "popularity": {
+      "users": 2000,
+      "nonempty_truth_users": 310,
+      "empty_truth_users": 1690,
+      "ndcg_at_10": 0.04830685253586346,
+      "ndcg_at_10_nonempty": 0.311657113134603,
+      "fit_seconds": 0.00347741597215645,
+      "recommend_seconds": 0.0016302079893648624,
+      "popularity_additions": 0,
+      "params": {},
+      "predictions_sha256": "8bd262b5d224c93d5138b002db45675799db2f826e3109d6b6d94f4fde7802bb",
+      "validation": {
+        "method": "popularity",
+        "status": "passed",
+        "users": 2000,
+        "rows": 20000
+      },
+      "prediction_comparison": {
+        "reference": "original team CSV not published"
+      },
+      "team_metric_deltas": {
+        "ndcg_at_10": 0.0,
+        "ndcg_at_10_nonempty": 0.0
+      }
+    },
+    "cbf": {
+      "users": 2000,
+      "nonempty_truth_users": 310,
+      "empty_truth_users": 1690,
+      "ndcg_at_10": 0.04716587071791733,
+      "ndcg_at_10_nonempty": 0.3042959401155957,
+      "fit_seconds": 0.0039219580066856,
+      "recommend_seconds": 1.2165265000076033,
+      "popularity_additions": 0,
+      "params": {},
+      "predictions_sha256": "6d7b6a47d7e953c2458af95dfc126d054cd2baa36285b21c9dce39e01ac72242",
+      "validation": {
+        "method": "cbf",
+        "status": "passed",
+        "users": 2000,
+        "rows": 20000
+      },
+      "prediction_comparison": {
+        "reference": "original team CSV not published"
+      },
+      "team_metric_deltas": {
+        "ndcg_at_10": 0.0,
+        "ndcg_at_10_nonempty": 0.0
+      }
+    },
+    "latest_buy": {
+      "users": 2000,
+      "nonempty_truth_users": 310,
+      "empty_truth_users": 1690,
+      "ndcg_at_10": 0.08339742276774201,
+      "ndcg_at_10_nonempty": 0.538047888824142,
+      "fit_seconds": 0.011034041992388666,
+      "recommend_seconds": 0.003124457987723872,
+      "popularity_additions": 13714,
+      "params": {},
+      "predictions_sha256": "cb316d8d719135789cdf988e971cef8b48ae5b94fec11f8cc253956a55be065d",
+      "validation": {
+        "method": "latest_buy",
+        "status": "passed",
+        "users": 2000,
+        "rows": 20000
+      },
+      "prediction_comparison": {
+        "reference": "original team CSV not published"
+      },
+      "team_metric_deltas": {
+        "ndcg_at_10": 0.0,
+        "ndcg_at_10_nonempty": 0.0
+      }
+    },
+    "latest_buy_or_sell": {
+      "users": 2000,
+      "nonempty_truth_users": 310,
+      "empty_truth_users": 1690,
+      "ndcg_at_10": 0.08410960989862186,
+      "ndcg_at_10_nonempty": 0.5426426445072378,
+      "fit_seconds": 0.01210229200660251,
+      "recommend_seconds": 0.0032844589732121676,
+      "popularity_additions": 13073,
+      "params": {},
+      "predictions_sha256": "222d45738a852a1f21fbe75179f5da18299ddf816a0b8584e0d6853839626e30",
+      "validation": {
+        "method": "latest_buy_or_sell",
+        "status": "passed",
+        "users": 2000,
+        "rows": 20000
+      },
+      "prediction_comparison": {
+        "reference": "original team CSV not published"
+      },
+      "team_metric_deltas": {
+        "ndcg_at_10": 0.0,
+        "ndcg_at_10_nonempty": 0.0
+      }
+    },
+    "repeat_ppr_cap": {
+      "users": 2000,
+      "nonempty_truth_users": 310,
+      "empty_truth_users": 1690,
+      "ndcg_at_10": 0.08582849005671583,
+      "ndcg_at_10_nonempty": 0.5537321939142957,
+      "params": {
+        "cap": 10,
+        "half_life_days": 45,
+        "base": {
+          "restart": 0.4,
+          "iterations": 6
+        }
+      },
+      "fit_seconds": 0.00705174999893643,
+      "recommend_seconds": 0.027132540999446064,
+      "predictions_sha256": "24e14ca7c4d5a71da360718f580a4e283fe8cab6c406dd1409b29a1a64604457",
+      "validation": {
+        "method": "repeat_ppr_cap",
+        "status": "passed",
+        "users": 2000,
+        "rows": 20000
+      },
+      "prediction_comparison": {
+        "reference_sha256": "24e14ca7c4d5a71da360718f580a4e283fe8cab6c406dd1409b29a1a64604457",
+        "byte_identical": true,
+        "same_ordered_rows": true,
+        "changed_rows": 0
+      },
+      "team_metric_deltas": {
+        "ndcg_at_10": 0.0,
+        "ndcg_at_10_nonempty": 0.0
+      }
+    }
+  }
+}
