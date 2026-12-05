@@ -1,0 +1,21 @@
+{
+  "registration": "One value for both branches, inherited from HW9. No encoder-specific tuning.",
+  "neighbor_k_values": [
+    20
+  ],
+  "candidate_depth": 20,
+  "score": "exact cosine, positive neighbors, binary Buy voting",
+  "d2": "positive-score prefix and distinct historical popularity to 20; evaluator uses first 10",
+  "june_absolute_tolerance": 0.00005,
+  "expected_june_ndcg_at_10_all": {
+    "tfidf_knn": 0.04496771689560953,
+    "qwen_knn": 0.04139595854488241
+  },
+  "dev_shuffle_seeds": [
+    0,
+    1,
+    2
+  ],
+  "bootstrap_repeats": 1000,
+  "bootstrap_seed": 42
+}
