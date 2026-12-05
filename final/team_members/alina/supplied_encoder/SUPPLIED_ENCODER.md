@@ -12,15 +12,19 @@
 
 | Метод | VAL all | VAL nonempty | DEV all | DEV nonempty |
 |---|---:|---:|---:|---:|
-| Supplied Encoder Jin | в процессе | в процессе | в процессе | в процессе |
+| Supplied Encoder Jin | ожидается | ожидается | ожидается | ожидается |
 | Original-text TF-IDF Jin | 0.099152 | 0.465504 | 0.070264 | 0.453316 |
 | Alina Qwen3-Embedding-0.6B user-kNN | 0.089824 | 0.421707 | 0.062027 | 0.400173 |
 | Alina TF-IDF user-kNN | 0.088747 | 0.416653 | 0.064531 | 0.416330 |
 | `repeat_ppr_cap10` | 0.117985 | 0.553918 | 0.085828 | 0.553732 |
 
-Контроль пересчитан на CPU исходными функциями Jin. Team 5 валидатор подтвердил по 20 000 строк на каждое окно. Для прежних методов сверены все ID клиентов и количество релевантных активов по каждому клиенту. [Результаты Алины](https://github.com/alinadmitrakova10/far-trans-llm4rec/blob/775b4fb69e60f260fb1cf421e0f88a7445f0d3e8/final/team_members/alina/RESULTS.md), [командный baseline](../../../outputs/dev/repeat_ppr_cap/metrics.json).
+Контроль пересчитан на CPU исходными функциями Jin. Валидатор Team 5 подтвердил по 20 000 строк на каждое окно. Артефакты контроля: [VAL](control_cpu/val), [DEV](control_cpu/dev). Для прежних методов сверены все ID клиентов и количество релевантных активов по каждому клиенту. [Результаты Алины](https://github.com/alinadmitrakova10/far-trans-llm4rec/blob/775b4fb69e60f260fb1cf421e0f88a7445f0d3e8/final/team_members/alina/RESULTS.md), [командный baseline](../../../outputs/dev/repeat_ppr_cap/metrics.json).
 
 Парные разницы будут рассчитаны по 1 000 bootstrap-выборкам пользователей с seed 42. Основное сравнение изолирует вклад перефразирования. Сравнение с Alina Qwen user-kNN меняет весь пайплайн. Официальное окно AVITO пока ожидает отдельного прогона.
+
+## Статус GPU
+
+Первый прогон на Tesla T4 записал 603 уникальные генерации и был прерван Colab. Повторное подключение выделило новую среду без прежнего временного кэша. Повторный прогон упёрся в оперативную память после запуска дополнительных генераторов. Запасной блокнот запускает один исходный генератор и позволяет выгружать контрольные точки. Ранжирование supplied Encoder, его парные интервалы и окончательные количества fallback ждут полного прогона.
 
 ## Воспроизведение
 
@@ -31,4 +35,4 @@ python final/team_members/alina/supplied_encoder/run_supplied.py \
   --repo . --data /path/to/FAR-Trans --out /path/to/new-output
 ```
 
-[Блокнот Colab](https://colab.research.google.com/drive/15qRoBeOLYiBXOyXwq0zZBmTbJbLmHJYc).
+[Основной блокнот Colab](https://colab.research.google.com/drive/15qRoBeOLYiBXOyXwq0zZBmTbJbLmHJYc), [блокнот с контрольными точками](https://colab.research.google.com/drive/18x--1O_sqZPXwAvVpnOUDjtkRajROBtN).
