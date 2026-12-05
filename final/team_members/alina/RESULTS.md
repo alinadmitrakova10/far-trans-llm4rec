@@ -47,4 +47,8 @@ Recall@20 рассчитан по уникальным релевантным п
 
 [Полные агрегаты](aggregate_results.json) · [Ноутбук Colab](https://colab.research.google.com/drive/1grBCtmUrSgFDNmAxOwO6EzMV3wL2yAOk)
 
-Стартер в Colab подтвердил 1 000 строк для каждого июньского метода и 20 000 строк для каждого метода VAL и DEV. Поклиентские файлы сохранены в архиве Colab team5_alina_results.zip. SHA-256 архива — 26440162a10e5fd3b76fec25090ca35127a76c2cd9dc0301a09203216cba9b00.
+- [Июньская сверка](results/june) · [сводка](results/june/summary.json)
+- [VAL](results/val) · [сводка](results/val/summary.json)
+- [DEV](results/dev) · [сводка](results/dev/summary.json)
+
+В каждом каталоге метода лежат одно-методный `predictions.csv` с Top-10 и `per_user.csv` с оценками. После выгрузки из Colab локально проверены 142 000 строк прогнозов, заново рассчитаны 14 200 оценок nDCG@10 и парные интервалы. Recall@20 хранится в сводках, так как CSV содержат позиции с 1-й по 10-ю. SHA-256 исходного ZIP — `26440162a10e5fd3b76fec25090ca35127a76c2cd9dc0301a09203216cba9b00`.
