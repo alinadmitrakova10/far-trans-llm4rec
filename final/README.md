@@ -1,43 +1,63 @@
 # FAR-Trans Ranker. Этап 1
 
-[Воспроизводимость HW2](REPRO_CHECK.md) · [Dev-протокол](DEV_PROTOCOL.md) · [Результаты бейзлайнов](results/baselines.md)
+[Воспроизводимость HW2](REPRO_CHECK.md) · [Dev-протокол](DEV_PROTOCOL.md) · [Эталоны VAL и DEV](results/REFERENCE_METRICS.json) · [Отчёты участниц](results/MEMBER_RESULTS.md)
 
 ## Воспроизведение
 
-В командном checkout исходные файлы берутся из соседнего личного checkout RecSys-LLMs. Для другого расположения задайте FAR_TRANS_HW2_ROOT абсолютным путём к project_group_2module. SHA-256 исходных файлов сверяется с зафиксированным протоколом.
+Используйте **Python ровно 3.13.9** и `PYTHONHASHSEED=42`. Совпадение хеша протокола подтверждает входы, когорту и настройки. Совпадение выдачи проверяется отдельно. В аудите на Python 3.11.15 хеш протокола DEV совпал, а CBF изменил 249 позиций у 51 пользователя. [Аудит](team_members/uliana/audit/AUDIT.md)
 
-Запускайте из корня командного репозитория с Python 3.11 или новее. Прогон выполнен на Python 3.13.9 в Windows. Скрипт использует стандартную библиотеку.
+По умолчанию используются `final/inputs/hw2/SOURCES.json`, `final/inputs/hw2/JUNE_RESULTS.json` и `final/inputs/starter_used_in_colab.py`. Для четырёх CSV FAR-Trans передайте `--data-dir`. Без флага скрипты ищут CSV в `data/hw2/temporal/raw` внутри `project_group_2module` в командном клоне или соседнем `RecSys-LLMs`. При заданном `FAR_TRANS_HW2_ROOT` скрипты используют внешний корень `project_group_2module` с `hw2/{SOURCES,JUNE_RESULTS}.json`, `data/hw2/inputs/starter_used_in_colab.py` и `data/hw2/temporal/raw`. Флаги `--starter` и `--data-dir` переопределяют пути к стартеру и CSV. [SHA‑256 и ссылки на исходные JSON из `815bcfe`](inputs/MANIFEST.json)
 
-По умолчанию нужен локальный `project_group_2module/data/hw2/inputs/starter_used_in_colab.py` и четыре исходных CSV в `project_group_2module/data/hw2/temporal/raw/`. Хеши и ревизия стартера указаны в [DEV_PROTOCOL.md](DEV_PROTOCOL.md). Для других путей передайте `--starter <файл>` и `--data-dir <папка>` в команды `repro`, `freeze` и `run`. Скрипт сверяет SHA-256 входов с HW2 перед каждым из этих шагов.
+Если стартер нужно восстановить вручную, скачайте файл ревизии `08d4e7343f65dc1ffe11113d11b497c74d163d4c`, проверьте исходный SHA‑256 `c19b21adeb824737d09835fb5b8818e2d310fee83e5af909eaf8897ea1705b24` и добавьте в конец ровно один байт LF (`0a`). Итоговый SHA‑256 — `bf6b7c0b0b271e057e82547eff23738e65bc9cdbb626703d13d1801ff99aab80`. Готовый файл уже лежит в `final/inputs/`. [Закреплённый файл преподавателя](https://raw.githubusercontent.com/dryjins/RecSys-LLMs/08d4e7343f65dc1ffe11113d11b497c74d163d4c/project/far-trans/starter.py)
 
-Выполняйте команды по порядку. При ненулевом коде выхода остановитесь на соответствующем шаге. Команда `repro` сверяет оба средних nDCG@10 с HW2 и записывает итог в `REPRO_CHECK.md`.
+Команды `repro/freeze/run/report`, `run_classical.py` и `run_stage5.py` пишут внутрь `final/`, включая сохранённые протоколы, списки и отчёты. Запускайте их в отдельном worktree с LF, чтобы сохранить байтовые хеши входов и исходные результаты. Следующий блок воспроизводит этап 1 и командный DEV cap10. При ненулевом коде выхода остановитесь на текущем шаге.
 
 ```powershell
-python -B final/run_baselines.py repro
-python -B final/run_baselines.py freeze
-python -B final/run_baselines.py run
+git -c core.autocrlf=false worktree add --detach ../far-trans-repro HEAD
+Set-Location ../far-trans-repro
+$data = 'C:\path\to\FAR-Trans'
+$env:PYTHONHASHSEED = '42'
+python -m pip install -r final/requirements.txt
+python -B final/run_baselines.py repro --data-dir $data
+python -B final/run_baselines.py freeze --data-dir $data
+python -B final/run_baselines.py run --data-dir $data
 python -B final/run_baselines.py report
+python -B final/scripts/run_stage5.py dev --data-dir $data
 ```
 
-В локальной среде вместо `python` можно использовать
-`& ../RecSys-LLMs/project_group_2module/.venv-hw2-ranker/Scripts/python.exe`.
+`run_stage5.py dev` читает существующий `stage5_val_lock.json` и пишет командную выдачу в `final/outputs/dev/repeat_ppr_cap/predictions.csv`. Команда `run_classical.py dev` считает методы этапа 2. Cap10 строится этапом 5, без повторного подбора на VAL.
 
 `freeze` строит `users_val.txt`, `users_dev.txt` и `DEV_PROTOCOL.json` из подтверждённого HW2-прогона и исходных CSV. `run` передаёт замороженные списки стартеру через `--users-file` и запускает каждое окно с `--candidate-count 50`. Для subprocess установлен `PYTHONHASHSEED=42`.
 
 Результаты находятся в [outputs/val/baselines/](outputs/val/baselines/) и [outputs/dev/baselines/](outputs/dev/baselines/). В Git сохранены `protocol.json`, `metrics.json` с полной точностью и `runtime.json` для каждого окна. Стартер также формирует локальные `contexts.jsonl`, `predictions.csv` и `per_user.csv`. `report` строит [baselines.md](results/baselines.md) по сохранённым метрикам и времени вызова стартера на каждое окно.
 
+### Численная среда и сверка файлов
+
+`final/requirements.txt` закрепляет проверенные в аудите NumPy 2.3.5, SciPy 1.16.3, threadpoolctl **3.8.0** и implicit 0.7.3. Версии пакетов не определяют сборку BLAS. На macOS 11 arm64 колесо NumPy 2.3.5 с OpenBLAS изменило Top‑10 PPR у 1 997 пользователей каждого окна относительно колеса macOS 14+ arm64 с Accelerate. Windows-прогоны сдачи использовали Windows 10 (19045) AMD64, CPython 3.13.9, NumPy/SciPy из Anaconda, Intel MKL 2025.0 и Intel OpenMP. Первичные замеры выполнены с threadpoolctl 3.5.0, без implicit. Повторная сверка на той же сборке MKL прошла с threadpoolctl 3.8.0 и установленным implicit 0.7.3. [Снимок среды](submission/reference_environment.json) · [Аудит BLAS](team_members/uliana/audit/evidence/environment_checks.json)
+
+[REFERENCE_METRICS.json](results/REFERENCE_METRICS.json) хранит nDCG@10 all/nonempty с полной точностью и SHA‑256 заявленных CSV. Для сохранённых CSV хеш относится к байтам Git. Для каждого бейзлайна отфильтруйте из общего CSV строки его `method`, сохранив заголовок и порядок строк, затем запишите UTF‑8 с LF. DEV-хеши совпали с независимым аудитом, VAL-хеши получены прогоном в отдельном worktree.
+
+### Конвейер сдачи и внешний валидатор
+
+```powershell
+python -B final/submission/make_predictions.py --data-dir $data --protocol final/DEV_PROTOCOL.json --users final/users_dev.txt --out local-run/predictions.csv
+python -B final/scripts/validate_predictions.py external local-run/predictions.csv --data-dir $data --protocol final/DEV_PROTOCOL.json --users final/users_dev.txt --method repeat_ppr_cap10
+```
+
+Для внешнего окна передайте вместо командных файлов его `protocol.json` и `users.txt`. Режим `external` проверяет когорту, eligibility и все ранги. `run_meta.json` сохраняет сведения о BLAS и флаг совпадения с референсом. При различии скрипт печатает предупреждение. [Инструкции по сдаче](submission/README.md)
+
 ## Этап 2. Классические рекомендеры
 
 [Сравнение на DEV и сетка VAL](results/classical.md) · [Параметры до запуска](CLASSICAL_GRID.json) · [Проверки CSV](results/classical_validation.json)
 
-Запускайте из корня репозитория. Для этапа 2 использованы NumPy 2.3.5, SciPy 1.16.3 и CPU ALS из [implicit 0.7.3](https://pypi.org/project/implicit/0.7.3/).
+Запускайте из корня отдельного worktree. Для CPU ALS используется implicit 0.7.3.
 
 ```powershell
-python -m pip install numpy==2.3.5 scipy==1.16.3 threadpoolctl implicit==0.7.3
+python -m pip install -r final/requirements.txt
 $env:PYTHONHASHSEED = '42'
-python -B final/scripts/run_classical.py val
-python -B final/scripts/run_classical.py dev
-python -B final/scripts/report_classical.py
+python -B final/scripts/run_classical.py val --data-dir $data
+python -B final/scripts/run_classical.py dev --data-dir $data
+python -B final/scripts/report_classical.py --data-dir $data
 python -B final/scripts/validate_predictions.py dev final/outputs/dev/repeat_pop/predictions.csv --method repeat_pop
 ```
 

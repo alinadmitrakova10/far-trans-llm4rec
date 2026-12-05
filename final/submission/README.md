@@ -8,7 +8,7 @@ An ID without an as-of customer profile or an eligible historical Buy receives a
 
 ## Run from the repository root
 
-The pipeline was tested on Python 3.13.9 with the pinned CPU dependencies below. The input directory should contain the four original FAR-Trans CSV files. Keep the package files and output directory separate.
+Use **Python 3.13.9 exactly** for reproduction. The input directory should contain the four original FAR-Trans CSV files. Keep the package files and output directory separate. The HW2 JSON references and exact stage-one starter are bundled under `final/inputs/`. The separate evaluation walkthrough documents their SHA-256, source revisions and the `FAR_TRANS_HW2_ROOT` alternative. [Evaluation walkthrough](../README.md) · [Input manifest](../inputs/MANIFEST.json)
 
 ```sh
 python -m pip install -r final/submission/requirements.txt
@@ -20,11 +20,19 @@ The flat protocol schema follows the supplied FKN package as a format example. I
 
 The pinned starter filters asset and customer information, close prices and transaction history strictly before cutoff. Eligibility requires metadata and at least one positive close price before cutoff. Exact duplicate transactions and negative transaction IDs are excluded. Generation does not load truth or compute nDCG. The CSV is written with one method, ten distinct eligible ISINs per user and ranks 1–10. It is validated before publication. An existing destination or sibling `run_meta.json` requires explicit `--force`.
 
+The `external` validator accepts the supplied protocol, user list and data directory. It checks hashes, derives eligibility from the cutoff and validates the generated CSV. For the historical evaluation, run `repro/freeze/run/report` and `run_stage5.py dev` in a separate LF checkout because those commands write under `final/`. The latter builds cap10. `run_classical.py dev` builds stage-two methods. [Evaluation commands and reference metrics](../README.md)
+
 ## Timing and run metadata
 
 `run_meta.json` records the protocol, input and output SHA-256 digests, dependency versions, Git commit, validation status, fallback counts and timings. Data loading includes verification and reading the raw CSV inputs. Preprocessing builds the sparse graph, historical recency and popularity. Fit builds the repeat scores and PageRank operators. Recommendation time measures in-memory ranking. The final timed stage writes, validates and hashes the staged CSV. End-to-end runs from output preparation to CSV publication, including all those stages. Python process startup, metadata-file serialization and any evaluator time are outside that interval.
 
 No persistent application cache is used. Graph operators and intermediate data stay in memory during each run. Optional OS file caching can affect I/O measurements.
+
+### Numeric environment
+
+The original dry runs used Windows 10 build 19045 (AMD64), Python 3.13.9, Anaconda NumPy 2.3.5 and SciPy 1.16.3, Intel MKL 2025.0 with Intel OpenMP, and threadpoolctl 3.5.0. The Anaconda builds were `numpy-2.3.5-py313h050da96_0`, `numpy-base-2.3.5-py313h1e017a8_0` and `scipy-1.16.3-py313hbd6d557_0`. The original submission environment did not include implicit. A second pass on the same numeric stack verified row parity with the audited threadpoolctl 3.8.0 and implicit 0.7.3 installed. Implicit is used for the classical ALS experiment. The submission ranker itself has no implicit dependency. [Recorded environment](reference_environment.json) · [Audited evaluation requirements](../requirements.txt)
+
+Package versions alone allow different BLAS builds. In the independent audit, the OpenBLAS NumPy 2.3.5 wheel for macOS 11 arm64 changed PPR Top‑10 for 1,997 users in each window compared with the macOS 14+ arm64 Accelerate wheel. Python 3.11.15 changed 249 DEV CBF positions across 51 users despite an identical protocol hash. Check output rows separately. The pipeline records NumPy/SciPy build information and detected thread pools in `run_meta.json` and warns on stderr if its BLAS fingerprint differs. [Audit](../team_members/uliana/audit/AUDIT.md) · [Full-precision metrics and CSV hashes](../results/REFERENCE_METRICS.json)
 
 ## Official evaluator
 
@@ -51,5 +59,7 @@ The checker compares sorted user/rank/ISIN rows to the frozen team output after 
 | Synthetic | 2021-08-01 | 500 | 780 | All 5,000 rows passed the external validator | — | 7.136 s |
 
 Expect roughly 7 seconds on the tested machine and dataset. For DEV, loading took 6.334 s, preprocessing 0.057 s, fit 0.014 s, recommendation 0.149 s and CSV write, validation and hashing 0.065 s. All three runs had zero cold-start users. DEV and VAL each used 27 popularity slots across three warm users. The synthetic run used zero popularity slots.
+
+With the updated runtime metadata and audited dependency pins, the measured end-to-end times were 7.654 s for DEV, 8.700 s for VAL and 7.974 s for the synthetic protocol. Both 20,000-row team windows matched and reported `blas_matches_reference: true`.
 
 A separate two-user check confirmed that an ID absent from customer history receives the exact popularity top ten. A wrong dataset digest and a renamed required field were rejected. A second write was rejected without `--force` and succeeded with it.
