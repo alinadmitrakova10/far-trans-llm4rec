@@ -1,0 +1,510 @@
+{
+  "prediction_hash_policy": "Published CSVs are hashed as Git blob bytes. Baseline hashes are for separate UTF-8 LF CSVs, with the original header and row order preserved from the combined starter CSV.",
+  "baseline_dev_hash_source": "final/team_members/uliana/audit/evidence/dev.json",
+  "baseline_val_hash_source": "Python 3.13.9 Windows reproduction with the bundled starter and pinned dataset",
+  "val": {
+    "cbf": {
+      "ndcg_at_10": 0.07294938985412452,
+      "ndcg_at_10_nonempty": 0.3424853983761714,
+      "metrics_source": "final/outputs/val/baselines/metrics.json",
+      "predictions": "final/outputs/val/baselines/cbf.csv (logical per-method export)",
+      "predictions_sha256": "1c9be3cf200e69ab9ca02f8e96bb16a5bf47293d3a195e8c9b0a4319bc090d93"
+    },
+    "latest_buy": {
+      "ndcg_at_10": 0.11442392218569411,
+      "ndcg_at_10_nonempty": 0.5372015126088925,
+      "metrics_source": "final/outputs/val/baselines/metrics.json",
+      "predictions": "final/outputs/val/baselines/latest_buy.csv (logical per-method export)",
+      "predictions_sha256": "1ca0ac13ad4d126357ac29303b9e9bc39b968731fc203336a64247d8d8452542"
+    },
+    "latest_buy_or_sell": {
+      "ndcg_at_10": 0.11394621670305838,
+      "ndcg_at_10_nonempty": 0.5349587638641239,
+      "metrics_source": "final/outputs/val/baselines/metrics.json",
+      "predictions": "final/outputs/val/baselines/latest_buy_or_sell.csv (logical per-method export)",
+      "predictions_sha256": "13b47a51125aa3272b5d6c6453d34cdb420cf36d122f3ecf7f3e83cff8eb2dde"
+    },
+    "popularity": {
+      "ndcg_at_10": 0.0726102994191652,
+      "ndcg_at_10_nonempty": 0.340893424503123,
+      "metrics_source": "final/outputs/val/baselines/metrics.json",
+      "predictions": "final/outputs/val/baselines/popularity.csv (logical per-method export)",
+      "predictions_sha256": "5241db76393f270459247c4627b70455bee48cf9169d2e2b4351948c1f8b0738"
+    },
+    "als": {
+      "ndcg_at_10": 0.10116709545822365,
+      "ndcg_at_10_nonempty": 0.4749628894752284,
+      "metrics_source": "final/outputs/val/als/metrics.json",
+      "predictions": "final/outputs/val/als/predictions.csv",
+      "predictions_sha256": "b6777b0680a1ff5d17e8bdf81dcd5d5becf41f8d1668e3a5c5e1f28b93e86253"
+    },
+    "assoc_rules": {
+      "ndcg_at_10": 0.07053652307070463,
+      "ndcg_at_10_nonempty": 0.33115738530847244,
+      "metrics_source": "final/outputs/val/assoc_rules/metrics.json",
+      "predictions": "final/outputs/val/assoc_rules/predictions.csv",
+      "predictions_sha256": "9b0985b655c1bffe4fdd5d5096871672fb7243f23dc0dbb5089689c9a5ac1a2b"
+    },
+    "itemknn": {
+      "ndcg_at_10": 0.04693545121094611,
+      "ndcg_at_10_nonempty": 0.2203542310373057,
+      "metrics_source": "final/outputs/val/itemknn/metrics.json",
+      "predictions": "final/outputs/val/itemknn/predictions.csv",
+      "predictions_sha256": "3e9716d0bacc16e1cf1e1042d24856bee2b45724e00eaeff73ee0a1b66d59b33"
+    },
+    "ppr": {
+      "ndcg_at_10": 0.10373442210341619,
+      "ndcg_at_10_nonempty": 0.4870160662132215,
+      "metrics_source": "final/outputs/val/ppr/metrics.json",
+      "predictions": "final/outputs/val/ppr/predictions.csv",
+      "predictions_sha256": "ab864f3e1f662fcb11192c75a604d22ee1d0297f1d3e9406651da16561962d35"
+    },
+    "repeat_itemknn": {
+      "ndcg_at_10": 0.10862339084616547,
+      "ndcg_at_10_nonempty": 0.5099689711087582,
+      "metrics_source": "final/outputs/val/repeat_itemknn/metrics.json",
+      "predictions": "final/outputs/val/repeat_itemknn/predictions.csv",
+      "predictions_sha256": "c40d5eaa2a76ff0554f681ce2ea38021255927036daaddcdbbb45f14e6c516a1"
+    },
+    "repeat_pop": {
+      "ndcg_at_10": 0.11627993455328026,
+      "ndcg_at_10_nonempty": 0.5459151856961514,
+      "metrics_source": "final/outputs/val/repeat_pop/metrics.json",
+      "predictions": "final/outputs/val/repeat_pop/predictions.csv",
+      "predictions_sha256": "5deb0138543aefb8e1084c88b43740b288ced252ba243b47d9a7fe77d9aec54f"
+    },
+    "repeat_pop_cap": {
+      "ndcg_at_10": 0.11627993455328026,
+      "ndcg_at_10_nonempty": 0.5459151856961514,
+      "metrics_source": "final/outputs/val/repeat_pop_cap/metrics.json",
+      "predictions": "final/outputs/val/repeat_pop_cap/predictions.csv",
+      "predictions_sha256": "92ce04adad24c3590be507b2ff6d01ad902098658b33c7944dc529b845b6b603"
+    },
+    "repeat_ppr": {
+      "ndcg_at_10": 0.1155035971506197,
+      "ndcg_at_10_nonempty": 0.542270409157839,
+      "metrics_source": "final/outputs/val/repeat_ppr/metrics.json",
+      "predictions": "final/outputs/val/repeat_ppr/predictions.csv",
+      "predictions_sha256": "e9cbdc0a2f156af609ee8fe2f234668bd213d42e86f3048cdcf1cf39a7d99aea"
+    },
+    "repeat_ppr_cap": {
+      "ndcg_at_10": 0.1179845128379391,
+      "ndcg_at_10_nonempty": 0.5539179006476015,
+      "metrics_source": "final/outputs/val/repeat_ppr_cap/metrics.json",
+      "predictions": "final/outputs/val/repeat_ppr_cap/predictions.csv",
+      "predictions_sha256": "21585da1fe616647a41637947359d774d6ce9ccd51f1fd37cafb7198748c9530"
+    },
+    "repeat_ppr_cap10_lmart10": {
+      "ndcg_at_10": 0.11997214648235727,
+      "ndcg_at_10_nonempty": 0.5632495140016773,
+      "metrics_source": "final/outputs/val/repeat_ppr_cap10_lmart10/metrics.json",
+      "predictions": "final/outputs/val/repeat_ppr_cap10_lmart10/predictions.csv",
+      "predictions_sha256": "4952c8a7cee35d053997e5e02011f84f6ac3f37c5f14c1ff2e35562975841e34"
+    },
+    "tfidf_knn_d2_initial": {
+      "ndcg_at_10": 0.08874711931348436,
+      "ndcg_at_10_nonempty": 0.416653142316828,
+      "metrics_source": "final/outputs/val/tfidf_knn_d2_initial/metrics.json",
+      "predictions": "final/outputs/val/tfidf_knn_d2_initial/predictions.csv",
+      "predictions_sha256": "cc8202a0d4ec0d00233994519d7cb58f8c35225b65cbec756f017c455142ddf3"
+    },
+    "u1_initial": {
+      "ndcg_at_10": 0.11036304148225339,
+      "ndcg_at_10_nonempty": 0.518136344987105,
+      "metrics_source": "final/outputs/val/u1_initial/metrics.json",
+      "predictions": "final/outputs/val/u1_initial/predictions.csv",
+      "predictions_sha256": "01871c9901d5ce34203003b2d811a4d040df00f5af548ae31aa9a95c0ca7eeb0"
+    },
+    "alina/qwen_knn": {
+      "ndcg_at_10": 0.08982350631071145,
+      "ndcg_at_10_nonempty": 0.42170660239770635,
+      "metrics_source": "final/team_members/alina/results/val/summary.json",
+      "predictions": "final/team_members/alina/results/val/qwen_knn/predictions.csv",
+      "predictions_sha256": "fddc50f88f1e05a12a8c3bf215c7a09a3711538dc83af5e83dea695eb1a476e7"
+    },
+    "alina/tfidf_knn": {
+      "ndcg_at_10": 0.08874711931348436,
+      "ndcg_at_10_nonempty": 0.416653142316828,
+      "metrics_source": "final/team_members/alina/results/val/summary.json",
+      "predictions": "final/team_members/alina/results/val/tfidf_knn/predictions.csv",
+      "predictions_sha256": "a494d0fed896aa040e34356321ee401d04949fa6cb6b1790d6bf23ffffd68aba"
+    },
+    "uliana/qwen": {
+      "ndcg_at_10": 0.08633965592622168,
+      "ndcg_at_10_nonempty": 0.4053504973062051,
+      "metrics_source": "final/team_members/uliana/results/val/summary.json",
+      "predictions": "final/team_members/uliana/results/val/qwen/predictions.csv",
+      "predictions_sha256": "94e9e28871e345de348de448624b59e5d8a5cba60deaf41c74cef6a668a1549b"
+    },
+    "uliana/repeat_ppr_cap": {
+      "ndcg_at_10": 0.117984512837939,
+      "ndcg_at_10_nonempty": 0.5539179006476009,
+      "metrics_source": "final/team_members/uliana/results/val/summary.json",
+      "predictions": "final/team_members/uliana/results/val/repeat_ppr_cap/predictions.csv",
+      "predictions_sha256": "21585da1fe616647a41637947359d774d6ce9ccd51f1fd37cafb7198748c9530"
+    },
+    "uliana/repeat_ppr_cap_qwen_new": {
+      "ndcg_at_10": 0.11269236525996455,
+      "ndcg_at_10_nonempty": 0.5290721373707256,
+      "metrics_source": "final/team_members/uliana/results/val/summary.json",
+      "predictions": "final/team_members/uliana/results/val/repeat_ppr_cap_qwen_new/predictions.csv",
+      "predictions_sha256": "cb11c2339fd9a956d8fb2c1cdda276a6b4d404dc430170a8431ca2910085b62c"
+    },
+    "uliana/repeat_ppr_cap_tfidf_new": {
+      "ndcg_at_10": 0.11380856067048178,
+      "ndcg_at_10_nonempty": 0.5343124914107126,
+      "metrics_source": "final/team_members/uliana/results/val/summary.json",
+      "predictions": "final/team_members/uliana/results/val/repeat_ppr_cap_tfidf_new/predictions.csv",
+      "predictions_sha256": "962be9246e946b78c443479baade7378f78b00d6ae89df0ee6432aaaf5fce097"
+    },
+    "uliana/tfidf": {
+      "ndcg_at_10": 0.09055738933309784,
+      "ndcg_at_10_nonempty": 0.4251520625967035,
+      "metrics_source": "final/team_members/uliana/results/val/summary.json",
+      "predictions": "final/team_members/uliana/results/val/tfidf/predictions.csv",
+      "predictions_sha256": "0d4f52bbef0f8ca158cb3b3049ece86144df7a89f8df719cba237f176c12532b"
+    },
+    "alina/supplied/llmrec_encoder": {
+      "ndcg_at_10": 0.09953016496885088,
+      "ndcg_at_10_nonempty": 0.4672777698068117,
+      "metrics_source": "final/team_members/alina/supplied_encoder/results/val/summary.json",
+      "predictions": "final/team_members/alina/supplied_encoder/results/val/llmrec_encoder/predictions.csv",
+      "predictions_sha256": "ed3efd04a3984333660a78abfa00dfa78dae7a9fce5aca58c4be674d72e9ffb4"
+    },
+    "alina/supplied/original_text_cbf": {
+      "ndcg_at_10": 0.09915228168845458,
+      "ndcg_at_10_nonempty": 0.4655036698988478,
+      "metrics_source": "final/team_members/alina/supplied_encoder/results/val/summary.json",
+      "predictions": "final/team_members/alina/supplied_encoder/results/val/original_text_cbf/predictions.csv",
+      "predictions_sha256": "74576856f6f1fff2fdac3a57d59ec45bd04ce95bf02feb3bcab62731f47fbadb"
+    },
+    "c1/matched_control": {
+      "ndcg_at_10": 0.2760177896784174,
+      "ndcg_at_10_nonempty": 0.45772950121670886,
+      "metrics_source": "final/outputs/val/repeat_ppr_cap10_lmart10/metrics.json",
+      "predictions": "final/ranker_llm/pools/val_matched_top10.csv",
+      "predictions_sha256": "7265320d77a2f200a3ba10c3cb54de133e28c45860b4e5d65705b36e3435ac47",
+      "cohort": "10+"
+    },
+    "c1/lambdamart": {
+      "ndcg_at_10": 0.2959940072102581,
+      "ndcg_at_10_nonempty": 0.490856728623678,
+      "metrics_source": "final/outputs/val/repeat_ppr_cap10_lmart10/metrics.json",
+      "predictions": "final/outputs/val/repeat_ppr_cap10_lmart10/predictions.csv",
+      "predictions_sha256": "4952c8a7cee35d053997e5e02011f84f6ac3f37c5f14c1ff2e35562975841e34",
+      "cohort": "10+",
+      "csv_scope": "Full team CSV; select the A1 10+ users"
+    },
+    "c1/llmrank": {
+      "ndcg_at_10": 0.2685811725306076,
+      "ndcg_at_10_nonempty": 0.4453971111132576,
+      "metrics_source": "final/ranker_llm/C1_COMPARISON.md",
+      "predictions": "final/ranker_llm/runs/run2_llmrank/llmrank_val/predictions.csv",
+      "predictions_sha256": "8c3ca7c8fe3d118931433b1e1b0a70d24379e0eed3757155e223d89db878b21b",
+      "cohort": "10+",
+      "csv_method": "llmrank"
+    },
+    "c1/qwen": {
+      "ndcg_at_10": 0.26051831640716666,
+      "ndcg_at_10_nonempty": 0.4320262080418848,
+      "metrics_source": "final/ranker_llm/A3_VAL.md",
+      "predictions": "final/ranker_llm/runs/run1_qwen/val/predictions.csv",
+      "predictions_sha256": "7a6636799399227eb5b78d19a13e5cfa062725234766f2f70a7f5abbbcbda4b5",
+      "cohort": "10+"
+    }
+  },
+  "dev": {
+    "cbf": {
+      "ndcg_at_10": 0.04716587071791733,
+      "ndcg_at_10_nonempty": 0.3042959401155957,
+      "metrics_source": "final/outputs/dev/baselines/metrics.json",
+      "predictions": "final/outputs/dev/baselines/cbf.csv (logical per-method export)",
+      "predictions_sha256": "6d7b6a47d7e953c2458af95dfc126d054cd2baa36285b21c9dce39e01ac72242"
+    },
+    "latest_buy": {
+      "ndcg_at_10": 0.08339742276774201,
+      "ndcg_at_10_nonempty": 0.538047888824142,
+      "metrics_source": "final/outputs/dev/baselines/metrics.json",
+      "predictions": "final/outputs/dev/baselines/latest_buy.csv (logical per-method export)",
+      "predictions_sha256": "cb316d8d719135789cdf988e971cef8b48ae5b94fec11f8cc253956a55be065d"
+    },
+    "latest_buy_or_sell": {
+      "ndcg_at_10": 0.08410960989862186,
+      "ndcg_at_10_nonempty": 0.5426426445072378,
+      "metrics_source": "final/outputs/dev/baselines/metrics.json",
+      "predictions": "final/outputs/dev/baselines/latest_buy_or_sell.csv (logical per-method export)",
+      "predictions_sha256": "222d45738a852a1f21fbe75179f5da18299ddf816a0b8584e0d6853839626e30"
+    },
+    "popularity": {
+      "ndcg_at_10": 0.04830685253586346,
+      "ndcg_at_10_nonempty": 0.311657113134603,
+      "metrics_source": "final/outputs/dev/baselines/metrics.json",
+      "predictions": "final/outputs/dev/baselines/popularity.csv (logical per-method export)",
+      "predictions_sha256": "8bd262b5d224c93d5138b002db45675799db2f826e3109d6b6d94f4fde7802bb"
+    },
+    "als": {
+      "ndcg_at_10": 0.07265647527748988,
+      "ndcg_at_10_nonempty": 0.4687514534031605,
+      "metrics_source": "final/outputs/dev/als/metrics.json",
+      "predictions": "final/outputs/dev/als/predictions.csv",
+      "predictions_sha256": "630a529f9423fdb26d6d28faeaccb2af6e178efdd7580118e29082b5685892ab"
+    },
+    "assoc_rules": {
+      "ndcg_at_10": 0.04496656587662164,
+      "ndcg_at_10_nonempty": 0.29010687662336543,
+      "metrics_source": "final/outputs/dev/assoc_rules/metrics.json",
+      "predictions": "final/outputs/dev/assoc_rules/predictions.csv",
+      "predictions_sha256": "a9be66c4c77c555d6c33ec5ad714b18f979af61907542fb21111c28f9db98f30"
+    },
+    "itemknn": {
+      "ndcg_at_10": 0.0321297706498302,
+      "ndcg_at_10_nonempty": 0.20728884290213032,
+      "metrics_source": "final/outputs/dev/itemknn/metrics.json",
+      "predictions": "final/outputs/dev/itemknn/predictions.csv",
+      "predictions_sha256": "7044f65e7514560cf47afc81bbdb7adac3f074a90163c29209ae82fc44ae1062"
+    },
+    "ppr": {
+      "ndcg_at_10": 0.0730659337841208,
+      "ndcg_at_10_nonempty": 0.47139312118787613,
+      "metrics_source": "final/outputs/dev/ppr/metrics.json",
+      "predictions": "final/outputs/dev/ppr/predictions.csv",
+      "predictions_sha256": "3d2408620ed8ff793d346cd7c358dbea58a86393578385078b7763d6ba7b2e7f"
+    },
+    "repeat_itemknn": {
+      "ndcg_at_10": 0.0776770458766089,
+      "ndcg_at_10_nonempty": 0.5011422314619929,
+      "metrics_source": "final/outputs/dev/repeat_itemknn/metrics.json",
+      "predictions": "final/outputs/dev/repeat_itemknn/predictions.csv",
+      "predictions_sha256": "241b2e701ce65733276b69f943541326e9072a5d5a382be53dca7617f2ea8338"
+    },
+    "repeat_pop": {
+      "ndcg_at_10": 0.08409975598104028,
+      "ndcg_at_10_nonempty": 0.5425790708454211,
+      "metrics_source": "final/outputs/dev/repeat_pop/metrics.json",
+      "predictions": "final/outputs/dev/repeat_pop/predictions.csv",
+      "predictions_sha256": "b14123f382693145f99e7bc44a6a0cbb25b94ffec05c431a8bbff61360c83ce0"
+    },
+    "repeat_pop_cap": {
+      "ndcg_at_10": 0.08409975598104028,
+      "ndcg_at_10_nonempty": 0.5425790708454211,
+      "metrics_source": "final/outputs/dev/repeat_pop_cap/metrics.json",
+      "predictions": "final/outputs/dev/repeat_pop_cap/predictions.csv",
+      "predictions_sha256": "a3c9f995b888764c2a88700e1ec583d82ab727167ba704d9d3e123b7b6358dc8"
+    },
+    "repeat_ppr": {
+      "ndcg_at_10": 0.08376354486863219,
+      "ndcg_at_10_nonempty": 0.5404099668944012,
+      "metrics_source": "final/outputs/dev/repeat_ppr/metrics.json",
+      "predictions": "final/outputs/dev/repeat_ppr/predictions.csv",
+      "predictions_sha256": "3c8a6d0fd2861e045bf0e7610401d9b67d923a5ad2fb3adf9de50578cc55ae9a"
+    },
+    "repeat_ppr_cap": {
+      "ndcg_at_10": 0.08582849005671583,
+      "ndcg_at_10_nonempty": 0.5537321939142957,
+      "metrics_source": "final/outputs/dev/repeat_ppr_cap/metrics.json",
+      "predictions": "final/outputs/dev/repeat_ppr_cap/predictions.csv",
+      "predictions_sha256": "24e14ca7c4d5a71da360718f580a4e283fe8cab6c406dd1409b29a1a64604457"
+    },
+    "repeat_ppr_cap10_lmart10": {
+      "ndcg_at_10": 0.08524755900761898,
+      "ndcg_at_10_nonempty": 0.5499842516620579,
+      "metrics_source": "final/outputs/dev/repeat_ppr_cap10_lmart10/metrics.json",
+      "predictions": "final/outputs/dev/repeat_ppr_cap10_lmart10/predictions.csv",
+      "predictions_sha256": "ccd32508498ef1c8388326bb36630535ae254147d1d69d1dcc743443ade620c6"
+    },
+    "tfidf_knn_d2_initial": {
+      "ndcg_at_10": 0.06453109245140828,
+      "ndcg_at_10_nonempty": 0.4163296287187631,
+      "metrics_source": "final/outputs/dev/tfidf_knn_d2_initial/metrics.json",
+      "predictions": "final/outputs/dev/tfidf_knn_d2_initial/predictions.csv",
+      "predictions_sha256": "933b3019b09b316873b68b48faea19ae0bec056494fcc9729eaec319b93bb61c"
+    },
+    "u1_initial": {
+      "ndcg_at_10": 0.08205041853080118,
+      "ndcg_at_10_nonempty": 0.5293575389083948,
+      "metrics_source": "final/outputs/dev/u1_initial/metrics.json",
+      "predictions": "final/outputs/dev/u1_initial/predictions.csv",
+      "predictions_sha256": "0f55c3cfb51d4e38a3aa3f575bd2184d96563aa6f07f1a5c511f6feb485ba73b"
+    },
+    "alina/qwen_knn": {
+      "ndcg_at_10": 0.062026851436882906,
+      "ndcg_at_10_nonempty": 0.4001732350766639,
+      "metrics_source": "final/team_members/alina/results/dev/summary.json",
+      "predictions": "final/team_members/alina/results/dev/qwen_knn/predictions.csv",
+      "predictions_sha256": "fa5c09ffa274612f6e5daccf858ca8ce4ab0ec0224a56b27deff396ae52f9c6b"
+    },
+    "alina/qwen_shuffle_0": {
+      "ndcg_at_10": 0.046524407423170266,
+      "ndcg_at_10_nonempty": 0.3001574672462598,
+      "metrics_source": "final/team_members/alina/results/dev/summary.json",
+      "predictions": "final/team_members/alina/results/dev/qwen_shuffle_0/predictions.csv",
+      "predictions_sha256": "c30a67576544c7645b266c293b83e087646a14b0fcedde5e8e56339dfbb3dce7"
+    },
+    "alina/qwen_shuffle_1": {
+      "ndcg_at_10": 0.04549603537199992,
+      "ndcg_at_10_nonempty": 0.2935228088516124,
+      "metrics_source": "final/team_members/alina/results/dev/summary.json",
+      "predictions": "final/team_members/alina/results/dev/qwen_shuffle_1/predictions.csv",
+      "predictions_sha256": "7f98d552867493d241588cdeca866b1e91bfe34c89daa302d3840ee64ce23f04"
+    },
+    "alina/qwen_shuffle_2": {
+      "ndcg_at_10": 0.045691696708726456,
+      "ndcg_at_10_nonempty": 0.2947851400562997,
+      "metrics_source": "final/team_members/alina/results/dev/summary.json",
+      "predictions": "final/team_members/alina/results/dev/qwen_shuffle_2/predictions.csv",
+      "predictions_sha256": "919020bc63183616cd6e66de43fdc5400ea6fd31f9e180059fdcf468ace5fe66"
+    },
+    "alina/tfidf_knn": {
+      "ndcg_at_10": 0.06453109245140828,
+      "ndcg_at_10_nonempty": 0.4163296287187631,
+      "metrics_source": "final/team_members/alina/results/dev/summary.json",
+      "predictions": "final/team_members/alina/results/dev/tfidf_knn/predictions.csv",
+      "predictions_sha256": "3e0f777130e1ddf94ca7ab839ec3b2f1648248609604a3613c23ba14d03760aa"
+    },
+    "uliana/qwen": {
+      "ndcg_at_10": 0.05916051265116428,
+      "ndcg_at_10_nonempty": 0.38168072678170506,
+      "metrics_source": "final/team_members/uliana/results/dev/summary.json",
+      "predictions": "final/team_members/uliana/results/dev/qwen/predictions.csv",
+      "predictions_sha256": "7173adc6804eace7251f2d2f339060ba47e232ac5f37d7c53c1d395c575619e3"
+    },
+    "uliana/qwen_shuffled_42": {
+      "ndcg_at_10": 0.04297996074927493,
+      "ndcg_at_10_nonempty": 0.2772900693501608,
+      "metrics_source": "final/team_members/uliana/results/dev/summary.json",
+      "predictions": "final/team_members/uliana/results/dev/qwen_shuffled_42/predictions.csv",
+      "predictions_sha256": "06f1cbfd17fe40c397ea263074ed74f287c359dc41073fdcd15dfcd4fc4ce939"
+    },
+    "uliana/qwen_shuffled_43": {
+      "ndcg_at_10": 0.041325741666926985,
+      "ndcg_at_10_nonempty": 0.2666176881737225,
+      "metrics_source": "final/team_members/uliana/results/dev/summary.json",
+      "predictions": "final/team_members/uliana/results/dev/qwen_shuffled_43/predictions.csv",
+      "predictions_sha256": "424962b99c5cde2256d996d7ba116295fecbba17178467bdb2cdd102852e4fd1"
+    },
+    "uliana/qwen_shuffled_44": {
+      "ndcg_at_10": 0.042405665060003074,
+      "ndcg_at_10_nonempty": 0.2735849358709876,
+      "metrics_source": "final/team_members/uliana/results/dev/summary.json",
+      "predictions": "final/team_members/uliana/results/dev/qwen_shuffled_44/predictions.csv",
+      "predictions_sha256": "4394af2c3fe0ee869ca1ca6a08924e89c81f3ccac6c89ea3b20ab76a011bfe94"
+    },
+    "uliana/qwen_shuffled_45": {
+      "ndcg_at_10": 0.04179655672239103,
+      "ndcg_at_10_nonempty": 0.26965520466058723,
+      "metrics_source": "final/team_members/uliana/results/dev/summary.json",
+      "predictions": "final/team_members/uliana/results/dev/qwen_shuffled_45/predictions.csv",
+      "predictions_sha256": "6f4b579755e8568f827b740670a76bafde1ee13e7d1bbdada79b82e918894d77"
+    },
+    "uliana/qwen_shuffled_46": {
+      "ndcg_at_10": 0.04015984727013521,
+      "ndcg_at_10_nonempty": 0.259095788839582,
+      "metrics_source": "final/team_members/uliana/results/dev/summary.json",
+      "predictions": "final/team_members/uliana/results/dev/qwen_shuffled_46/predictions.csv",
+      "predictions_sha256": "115047a43667f3e3c0eb6233942b9905f80197a0d1e8d330d6d9636dd5fefeed"
+    },
+    "uliana/qwen_shuffled_47": {
+      "ndcg_at_10": 0.040799555461630096,
+      "ndcg_at_10_nonempty": 0.2632229384621297,
+      "metrics_source": "final/team_members/uliana/results/dev/summary.json",
+      "predictions": "final/team_members/uliana/results/dev/qwen_shuffled_47/predictions.csv",
+      "predictions_sha256": "8c81ffcda8b0585fea42a30f83d65dccbac6a87883f05d112f7435f41e67373d"
+    },
+    "uliana/qwen_shuffled_48": {
+      "ndcg_at_10": 0.0400137398394491,
+      "ndcg_at_10_nonempty": 0.25815316025451035,
+      "metrics_source": "final/team_members/uliana/results/dev/summary.json",
+      "predictions": "final/team_members/uliana/results/dev/qwen_shuffled_48/predictions.csv",
+      "predictions_sha256": "5a161a1438f21534349a80803cb0962ecc790e665a2a574dcb2d4a87edffaca0"
+    },
+    "uliana/qwen_shuffled_49": {
+      "ndcg_at_10": 0.041988988167356994,
+      "ndcg_at_10_nonempty": 0.27089669785391607,
+      "metrics_source": "final/team_members/uliana/results/dev/summary.json",
+      "predictions": "final/team_members/uliana/results/dev/qwen_shuffled_49/predictions.csv",
+      "predictions_sha256": "c93770ff8c2805e2fe632b7584cfb734069480e5a3483b0221a4f627fa299104"
+    },
+    "uliana/qwen_shuffled_50": {
+      "ndcg_at_10": 0.04838220903850278,
+      "ndcg_at_10_nonempty": 0.31214328411937275,
+      "metrics_source": "final/team_members/uliana/results/dev/summary.json",
+      "predictions": "final/team_members/uliana/results/dev/qwen_shuffled_50/predictions.csv",
+      "predictions_sha256": "61a9a5016504a6fc1ecf7af5d8915b86b60a8394651d0c5861ffbecca5ff265d"
+    },
+    "uliana/qwen_shuffled_51": {
+      "ndcg_at_10": 0.04339155971609974,
+      "ndcg_at_10_nonempty": 0.27994554655548215,
+      "metrics_source": "final/team_members/uliana/results/dev/summary.json",
+      "predictions": "final/team_members/uliana/results/dev/qwen_shuffled_51/predictions.csv",
+      "predictions_sha256": "9ba92c90abfb330907d8f037d5c3fcb04fdf2212df459f9f18d13f94762c9048"
+    },
+    "uliana/repeat_ppr_cap": {
+      "ndcg_at_10": 0.08582849005671572,
+      "ndcg_at_10_nonempty": 0.553732193914295,
+      "metrics_source": "final/team_members/uliana/results/dev/summary.json",
+      "predictions": "final/team_members/uliana/results/dev/repeat_ppr_cap/predictions.csv",
+      "predictions_sha256": "24e14ca7c4d5a71da360718f580a4e283fe8cab6c406dd1409b29a1a64604457"
+    },
+    "uliana/repeat_ppr_cap_qwen_new": {
+      "ndcg_at_10": 0.08322028053657463,
+      "ndcg_at_10_nonempty": 0.5369050357198363,
+      "metrics_source": "final/team_members/uliana/results/dev/summary.json",
+      "predictions": "final/team_members/uliana/results/dev/repeat_ppr_cap_qwen_new/predictions.csv",
+      "predictions_sha256": "2a697f6b5861e3612dc6f15a9cfa5255013d5ce3f21f8d27e00c458c0e938b17"
+    },
+    "uliana/repeat_ppr_cap_tfidf_new": {
+      "ndcg_at_10": 0.08311066043211855,
+      "ndcg_at_10_nonempty": 0.5361978092394745,
+      "metrics_source": "final/team_members/uliana/results/dev/summary.json",
+      "predictions": "final/team_members/uliana/results/dev/repeat_ppr_cap_tfidf_new/predictions.csv",
+      "predictions_sha256": "606ab0fa7c1fc35d5c8e04f910b173f0b51300331897b78d2fb2f7ee28a6ebb9"
+    },
+    "uliana/tfidf": {
+      "ndcg_at_10": 0.062144432008767125,
+      "ndcg_at_10_nonempty": 0.4009318194114008,
+      "metrics_source": "final/team_members/uliana/results/dev/summary.json",
+      "predictions": "final/team_members/uliana/results/dev/tfidf/predictions.csv",
+      "predictions_sha256": "df98a075090aca143742180402cb6ae3b24e277aa5a0d5d07af9ca5a421d485d"
+    },
+    "alina/supplied/llmrec_encoder": {
+      "ndcg_at_10": 0.07072020492102515,
+      "ndcg_at_10_nonempty": 0.45625938658725906,
+      "metrics_source": "final/team_members/alina/supplied_encoder/results/dev/summary.json",
+      "predictions": "final/team_members/alina/supplied_encoder/results/dev/llmrec_encoder/predictions.csv",
+      "predictions_sha256": "69dcfd973e07f2911d945e849cd24e91fc75a1a7992635657e7dc8d25462b853"
+    },
+    "alina/supplied/original_text_cbf": {
+      "ndcg_at_10": 0.07026401584828217,
+      "ndcg_at_10_nonempty": 0.4533162312792398,
+      "metrics_source": "final/team_members/alina/supplied_encoder/results/dev/summary.json",
+      "predictions": "final/team_members/alina/supplied_encoder/results/dev/original_text_cbf/predictions.csv",
+      "predictions_sha256": "232f6d4894930333e2ffbb3861aa2c18cb4ec697df81e0b3b059e1da474285f1"
+    },
+    "c1/matched_control": {
+      "ndcg_at_10": 0.27587881537883724,
+      "ndcg_at_10_nonempty": 0.4745115624516001,
+      "metrics_source": "final/outputs/dev/repeat_ppr_cap10_lmart10/metrics.json",
+      "predictions": "final/ranker_llm/pools/dev_matched_top10.csv",
+      "predictions_sha256": "ad915aa8952a2dd98b055f8048dc5e239d03858d05f73b86e88ae9b1fc3589c8",
+      "cohort": "10+"
+    },
+    "c1/lambdamart": {
+      "ndcg_at_10": 0.2704748056197967,
+      "ndcg_at_10_nonempty": 0.46521666566605024,
+      "metrics_source": "final/outputs/dev/repeat_ppr_cap10_lmart10/metrics.json",
+      "predictions": "final/outputs/dev/repeat_ppr_cap10_lmart10/predictions.csv",
+      "predictions_sha256": "ccd32508498ef1c8388326bb36630535ae254147d1d69d1dcc743443ade620c6",
+      "cohort": "10+",
+      "csv_scope": "Full team CSV; select the A1 10+ users"
+    },
+    "c1/llmrank": {
+      "ndcg_at_10": 0.27272792392256423,
+      "ndcg_at_10_nonempty": 0.4690920291468104,
+      "metrics_source": "final/ranker_llm/C1_COMPARISON.md",
+      "predictions": "final/ranker_llm/runs/run2_llmrank/llmrank_dev/predictions.csv",
+      "predictions_sha256": "12ab72ae4c7b9a176ee6cbfe5a2d7ed1318a95bcb3067943af1bb44280b4cb2b",
+      "cohort": "10+",
+      "csv_method": "llmrank"
+    }
+  }
+}
